@@ -1,17 +1,10 @@
-MOVA — Loja Flagship Unificada: Esportes & Infantil (v2)
-
-Execução local:
-  python -m http.server 8000
-  Acesse: http://localhost:8000
-
-Arquitetura:
-  index.html         — Documento semântico + GSAP 3 + ScrollTrigger + Lenis Smooth Scroll
-  styles/tokens.css  — Design tokens autorais (obsidiana, linho, pinho profundo, terracota, volt)
-  styles/main.css    — Layout flagship, Hero 100vh, Mega-Menu, Quick-Size Hover, Shop the Look, PDP, Drawers
-  js/catalog.js      — 16 produtos reais (8 Esportes + 8 Infantil), 6 categorias, 2 cenas Shop the Look
-  js/store.js        — Estado persistente (sacola, favoritos, cupom MOVA10, histórico de pedidos, simulador CEP, Pix/6x)
-  js/motion.js       — Lenis inercial + GSAP ScrollTrigger + entrada mascarada + CTAs magnéticos
-  js/app.js          — Controlador interativo completo
-  assets/            — 19 arquivos WebP otimizados (16 produtos + 3 cenas editoriais) sem marcas de terceiros
-
-Validação registrada em VALIDACAO.txt.
+1. Todo o conteúdo da loja (dados cadastrais, pixel, checkout e produtos) vem de content/site.json.
+2. O site estático é publicado a partir da pasta public/ usando o comando de build: npm run build (node build.mjs).
+3. O build lê content/site.json e gera automaticamente public/assets/config.js, public/sitemap.xml e toda a pasta public/seguro/.
+4. Nunca edite à mão public/assets/config.js nem os arquivos dentro de public/seguro/, pois serão sobrescritos no próximo build.
+5. As páginas institucionais ficam em public/paginas/ e o roteamento de crawlers roda em functions/_middleware.js.
+6. O painel administrativo fica acessível em /admin (public/admin/index.html) e não exige backend próprio.
+7. Para autenticar no painel /admin, gere um token GitHub fine-grained com permissão de Contents: Read and write apenas neste repositório.
+8. Ao salvar no painel /admin, as imagens são enviadas para public/assets/img/ e content/site.json recebe commit direto na branch main.
+9. Cada commit na branch main dispara o build e a republicação automática no Cloudflare Pages (diretório de saída: public).
+10. Mantenha o token apenas no navegador autorizado e use o botão "Sair" no painel para removê-lo do localStorage.

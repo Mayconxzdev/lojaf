@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /seguro/
+Disallow: /admin/
+Disallow: /*?c=
+
+Sitemap: https://SEUDOMINIO.com/sitemap.xml

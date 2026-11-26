@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <title>Admin — Conteúdo da Loja</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --border: #2b3240;
+      --text: #eef1f6;
+      --muted: #9aa4b2;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --radius: 8px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 21, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    .status-pill.ok {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+      display: grid;
+      gap: 20px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    section.card h2 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 11px;
+      font: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    button {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover:not(:disabled) { background: #29303d; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #08120b;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn-danger {
+      background: transparent;
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .products-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .product-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-head-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .product-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .img-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .img-preview {
+      width: 64px;
+      height: 64px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .img-meta {
+      flex: 1;
+      min-width: 220px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .hidden { display: none !important; }
+
+    #toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      max-width: 420px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #toast.success {
+      border-color: rgba(34, 197, 94, 0.6);
+      background: #0d2617;
+      color: #bbf7d0;
+    }
+
+    #toast.error {
+      border-color: rgba(239, 68, 68, 0.65);
+      background: #2b1114;
+      color: #fecaca;
+    }
+
+    @media (max-width: 680px) {
+      .grid, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Painel Admin — content/site.json</h1>
+    <div class="header-actions">
+      <span id="connStatus" class="status-pill">Desconectado</span>
+      <button type="button" id="btnReload" class="hidden">Recarregar</button>
+      <button type="button" id="btnSaveTop" class="btn-primary hidden">Salvar alterações</button>
+      <button type="button" id="btnLogout" class="btn-danger hidden">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="authCard">
+      <h2>Conexão GitHub (Fine-Grained Token — Contents read/write)</h2>
+      <div class="grid-3">
+        <label>
+          Owner (usuário ou org)
+          <input type="text" id="ghOwner" placeholder="OWNER" autocomplete="off">
+        </label>
+        <label>
+          Repositório
+          <input type="text" id="ghRepo" placeholder="REPO" autocomplete="off">
+        </label>
+        <label>
+          Token GitHub
+          <input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off">
+        </label>
+      </div>
+      <div class="row-actions">
+        <button type="button" id="btnConnect" class="btn-primary">Conectar e carregar site.json</button>
+        <button type="button" id="btnClearAuth" class="btn-danger">Sair</button>
+      </div>
+    </section>
+
+    <form id="editorForm" class="hidden" novalidate>
+      <section class="card">
+        <h2>Dados da Loja</h2>
+        <div class="grid">
+          <label>
+            Nome da loja
+            <input type="text" id="fBrand" required>
+          </label>
+          <label>
+            Pixel ID
+            <input type="text" id="fPixelId">
+          </label>
+          <label class="full">
+            URL de checkout
+            <input type="url" id="fCheckoutUrl" placeholder="https://pay.kirvano.com/...">
+          </label>
+          <label>
+            WhatsApp (somente números com DDI)
+            <input type="text" id="fWhatsapp" placeholder="5511999999999">
+          </label>
+          <label>
+            E-mail
+            <input type="email" id="fEmail" placeholder="contato@dominio.com">
+          </label>
+          <label>
+            CNPJ
+            <input type="text" id="fCnpj" placeholder="00.000.000/0001-00">
+          </label>
+          <label>
+            Razão social
+            <input type="text" id="fRazaoSocial">
+          </label>
+          <label class="full">
+            Endereço
+            <input type="text" id="fAddress">
+          </label>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:20px;">
+        <h2>
+          <span>Produtos</span>
+          <button type="button" id="btnAddProduct" class="btn-sm">+ Adicionar produto</button>
+        </h2>
+        <div id="productsList" class="products-list"></div>
+      </section>
+
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button type="submit" id="btnSave" class="btn-primary">Salvar no GitHub</button>
+      </div>
+    </form>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var LS_TOKEN = "admin_gh_token";
+      var LS_OWNER = "admin_gh_owner";
+      var LS_REPO = "admin_gh_repo";
+      var BRANCH = "main";
+      var SITE_PATH = "content/site.json";
+
+      var state = {
+        owner: "",
+        repo: "",
+        token: "",
+        sha: "",
+        site: null,
+        products: []
+      };
+
+      var toastTimer = null;
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function showToast(msg, type) {
+        var el = $("toast");
+        el.textContent = msg;
+        el.className = "show " + (type || "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.className = "";
+        }, 4200);
+      }
+
+      function slugify(s) {
+        return String(s == null ? "" : s)
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+      }
+
+      function base64ToUtf8(b64) {
+        var clean = String(b64 || "").replace(/\s+/g, "");
+        var bin = atob(clean);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder("utf-8").decode(bytes);
+      }
+
+      function utf8ToBase64(str) {
+        var bytes = new TextEncoder().encode(str);
+        var bin = "";
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function arrayBufferToBase64(buffer) {
+        var bytes = new Uint8Array(buffer);
+        var chunk = 0x8000;
+        var parts = [];
+        for (var i = 0; i < bytes.length; i += chunk) {
+          parts.push(String.fromCharCode.apply(null, bytes.subarray(i, i + chunk)));
+        }
+        return btoa(parts.join(""));
+      }
+
+      function fileToBase64(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            resolve(arrayBufferToBase64(reader.result));
+          };
+          reader.onerror = function () {
+            reject(new Error("Falha ao ler o arquivo de imagem."));
+          };
+          reader.readAsArrayBuffer(file);
+        });
+      }
+
+      function ghUrl(filePath, withRef) {
+        var base = "https://api.github.com/repos/" +
+          encodeURIComponent(state.owner) + "/" +
+          encodeURIComponent(state.repo) + "/contents/" + filePath;
+        return withRef ? base + "?ref=" + encodeURIComponent(BRANCH) : base;
+      }
+
+      function ghHeaders() {
+        return {
+          "Accept": "application/vnd.github+json",
+          "Authorization": "Bearer " + state.token,
+          "Content-Type": "application/json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        };
+      }
+
+      function setConnectedUI(connected) {
+        var pill = $("connStatus");
+        if (connected) {
+          pill.textContent = state.owner + "/" + state.repo + "@" + BRANCH;
+          pill.className = "status-pill ok";
+          $("editorForm").classList.remove("hidden");
+          $("btnReload").classList.remove("hidden");
+          $("btnSaveTop").classList.remove("hidden");
+          $("btnLogout").classList.remove("hidden");
+        } else {
+          pill.textContent = "Desconectado";
+          pill.className = "status-pill";
+          $("editorForm").classList.add("hidden");
+          $("btnReload").classList.add("hidden");
+          $("btnSaveTop").classList.add("hidden");
+          $("btnLogout").classList.add("hidden");
+        }
+      }
+
+      function fillStoreForm(site) {
+        $("fBrand").value = site.brand || "";
+        $("fPixelId").value = site.pixelId || "";
+        $("fCheckoutUrl").value = (site.checkout && site.checkout.url) || "";
+        $("fWhatsapp").value = site.whatsapp || "";
+        $("fEmail").value = site.email || "";
+        $("fCnpj").value = site.cnpj || "";
+        $("fRazaoSocial").value = site.razaoSocial || "";
+        $("fAddress").value = site.address || "";
+      }
+
+      function normalizeProducts(list) {
+        return (Array.isArray(list) ? list : []).map(function (p) {
+          var descText = Array.isArray(p.description)
+            ? p.description.join("\n\n")
+            : (p.description || "");
+          return {
+            id: p.id || "",
+            name: p.name || "",
+            price: p.price != null ? String(p.price) : "",
+            compareAt: p.compareAt != null ? String(p.compareAt) : "",
+            description: descText,
+            image: p.image || "",
+            isNew: false,
+            pendingFile: null,
+            previewUrl: p.image || "",
+            extra: Object.assign({}, p)
+          };
+        });
+      }
+
+      function renderProducts() {
+        var container = $("productsList");
+        container.innerHTML = "";
+
+        if (!state.products.length) {
+          var empty = document.createElement("p");
+          empty.className = "hint";
+          empty.textContent = "Nenhum produto cadastrado. Clique em \"+ Adicionar produto\".";
+          container.appendChild(empty);
+          return;
+        }
+
+        state.products.forEach(function (item, idx) {
+          var card = document.createElement("div");
+          card.className = "product-card";
+
+          var head = document.createElement("div");
+          head.className = "product-head";
+
+          var title = document.createElement("span");
+          title.className = "product-head-title";
+          title.textContent = "#" + (idx + 1) + " · ID: " + (item.id || slugify(item.name) || "novo");
+
+          var controls = document.createElement("div");
+          controls.className = "product-controls";
+
+          var btnUp = document.createElement("button");
+          btnUp.type = "button";
+          btnUp.className = "btn-sm";
+          btnUp.textContent = "Subir";
+          btnUp.disabled = idx === 0;
+          btnUp.onclick = function () {
+            moveProduct(idx, -1);
+          };
+
+          var btnDown = document.createElement("button");
+          btnDown.type = "button";
+          btnDown.className = "btn-sm";
+          btnDown.textContent = "Descer";
+          btnDown.disabled = idx === state.products.length - 1;
+          btnDown.onclick = function () {
+            moveProduct(idx, 1);
+          };
+
+          var btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "btn-sm btn-danger";
+          btnDel.textContent = "Remover";
+          btnDel.onclick = function () {
+            removeProduct(idx);
+          };
+
+          controls.appendChild(btnUp);
+          controls.appendChild(btnDown);
+          controls.appendChild(btnDel);
+          head.appendChild(title);
+          head.appendChild(controls);
+
+          var grid = document.createElement("div");
+          grid.className = "grid-3";
+
+          var lblName = document.createElement("label");
+          lblName.textContent = "Nome do produto";
+          var inpName = document.createElement("input");
+          inpName.type = "text";
+          inpName.value = item.name;
+          inpName.placeholder = "Ex.: Tênis Corrida MOVA";
+          inpName.oninput = function (e) {
+            item.name = e.target.value;
+            if (item.isNew) {
+              item.id = slugify(item.name);
+              title.textContent = "#" + (idx + 1) + " · ID: " + (item.id || "novo");
+            }
+          };
+          lblName.appendChild(inpName);
+
+          var lblPrice = document.createElement("label");
+          lblPrice.textContent = "Preço (BRL)";
+          var inpPrice = document.createElement("input");
+          inpPrice.type = "number";
+          inpPrice.step = "0.01";
+          inpPrice.min = "0.01";
+          inpPrice.value = item.price;
+          inpPrice.placeholder = "97.90";
+          inpPrice.oninput = function (e) {
+            item.price = e.target.value;
+          };
+          lblPrice.appendChild(inpPrice);
+
+          var lblCompare = document.createElement("label");
+          lblCompare.textContent = "Preço anterior (opcional)";
+          var inpCompare = document.createElement("input");
+          inpCompare.type = "number";
+          inpCompare.step = "0.01";
+          inpCompare.min = "0";
+          inpCompare.value = item.compareAt;
+          inpCompare.placeholder = "197.90";
+          inpCompare.oninput = function (e) {
+            item.compareAt = e.target.value;
+          };
+          lblCompare.appendChild(inpCompare);
+
+          grid.appendChild(lblName);
+          grid.appendChild(lblPrice);
+          grid.appendChild(lblCompare);
+
+          var lblDesc = document.createElement("label");
+          lblDesc.textContent = "Descrição (separe parágrafos com linha em branco)";
+          var txtDesc = document.createElement("textarea");
+          txtDesc.value = item.description;
+          txtDesc.placeholder = "Parágrafo 1...\n\nParágrafo 2...\n\nParágrafo 3...";
+          txtDesc.oninput = function (e) {
+            item.description = e.target.value;
+          };
+          lblDesc.appendChild(txtDesc);
+
+          var imgRow = document.createElement("div");
+          imgRow.className = "img-row";
+
+          var imgPrev = document.createElement("img");
+          imgPrev.className = "img-preview";
+          imgPrev.alt = item.name || "Prévia do produto";
+          imgPrev.src = item.previewUrl || "/assets/favicon.svg";
+
+          var imgMeta = document.createElement("div");
+          imgMeta.className = "img-meta";
+
+          var lblFile = document.createElement("label");
+          lblFile.textContent = item.isNew ? "Imagem do produto (obrigatória)" : "Substituir imagem (.webp)";
+          var inpFile = document.createElement("input");
+          inpFile.type = "file";
+          inpFile.accept = "image/*";
+          inpFile.onchange = function (e) {
+            var file = e.target.files && e.target.files[0];
+            item.pendingFile = file || null;
+            if (file) {
+              var reader = new FileReader();
+              reader.onload = function () {
+                item.previewUrl = reader.result;
+                imgPrev.src = reader.result;
+              };
+              reader.readAsDataURL(file);
+            }
+          };
+          lblFile.appendChild(inpFile);
+
+          var pathHint = document.createElement("span");
+          pathHint.className = "hint";
+          pathHint.textContent = item.image
+            ? "Atual: " + item.image
+            : "Será salva em /assets/img/{slug}.webp";
+
+          imgMeta.appendChild(lblFile);
+          imgMeta.appendChild(pathHint);
+          imgRow.appendChild(imgPrev);
+          imgRow.appendChild(imgMeta);
+
+          card.appendChild(head);
+          card.appendChild(grid);
+          card.appendChild(lblDesc);
+          card.appendChild(imgRow);
+          container.appendChild(card);
+        });
+      }
+
+      function moveProduct(index, delta) {
+        var next = index + delta;
+        if (next < 0 || next >= state.products.length) return;
+        var tmp = state.products[index];
+        state.products[index] = state.products[next];
+        state.products[next] = tmp;
+        renderProducts();
+      }
+
+      function removeProduct(index) {
+        state.products.splice(index, 1);
+        renderProducts();
+      }
+
+      function addProduct() {
+        state.products.push({
+          id: "",
+          name: "",
+          price: "",
+          compareAt: "",
+          description: "",
+          image: "",
+          isNew: true,
+          pendingFile: null,
+          previewUrl: "",
+          extra: {}
+        });
+        renderProducts();
+      }
+
+      async function loadSiteJson() {
+        var owner = $("ghOwner").value.trim();
+        var repo = $("ghRepo").value.trim();
+        var token = $("ghToken").value.trim();
+
+        if (!owner || !repo || !token) {
+          showToast("Informe Owner, Repositório e Token GitHub.", "error");
+          return;
+        }
+
+        state.owner = owner;
+        state.repo = repo;
+        state.token = token;
+
+        try {
+          localStorage.setItem(LS_OWNER, owner);
+          localStorage.setItem(LS_REPO, repo);
+          localStorage.setItem(LS_TOKEN, token);
+        } catch (e) {}
+
+        $("btnConnect").disabled = true;
+        try {
+          var res = await fetch(ghUrl(SITE_PATH, true), {
+            method: "GET",
+            headers: ghHeaders()
+          });
+          if (!res.ok) {
+            var errBody = await res.json().catch(function () { return {}; });
+            throw new Error(errBody.message || ("HTTP " + res.status));
+          }
+          var data = await res.json();
+          var jsonText = base64ToUtf8(data.content);
+          var parsed = JSON.parse(jsonText);
+
+          state.sha = data.sha;
+          state.site = parsed;
+          state.products = normalizeProducts(parsed.products);
+
+          fillStoreForm(parsed);
+          renderProducts();
+          setConnectedUI(true);
+          showToast("content/site.json carregado com sucesso.", "success");
+        } catch (err) {
+          setConnectedUI(false);
+          showToast("Erro ao carregar site.json: " + err.message, "error");
+        } finally {
+          $("btnConnect").disabled = false;
+        }
+      }
+
+      async function uploadImageToGithub(slug, file) {
+        var targetPath = "public/assets/img/" + slug + ".webp";
+        var existingSha = null;
+
+        var checkRes = await fetch(ghUrl(targetPath, true), {
+          method: "GET",
+          headers: ghHeaders()
+        });
+        if (checkRes.ok) {
+          var existing = await checkRes.json();
+          existingSha = existing.sha || null;
+        } else if (checkRes.status !== 404) {
+          throw new Error("Erro ao verificar imagem existente (HTTP " + checkRes.status + ").");
+        }
+
+        var b64 = await fileToBase64(file);
+        var payload = {
+          message: "admin: atualiza imagem " + slug,
+          content: b64,
+          branch: BRANCH
+        };
+        if (existingSha) payload.sha = existingSha;
+
+        var putRes = await fetch(ghUrl(targetPath, false), {
+          method: "PUT",
+          headers: ghHeaders(),
+          body: JSON.stringify(payload)
+        });
+        if (!putRes.ok) {
+          var errBody = await putRes.json().catch(function () { return {}; });
+          throw new Error(errBody.message || ("Falha no upload de imagem (HTTP " + putRes.status + ")."));
+        }
+        return "/assets/img/" + slug + ".webp";
+      }
+
+      function validateForm() {
+        if (!state.products.length) {
+          return "Adicione pelo menos um produto.";
+        }
+        var seenIds = {};
+        for (var i = 0; i < state.products.length; i++) {
+          var p = state.products[i];
+          var label = "Produto #" + (i + 1);
+          var name = String(p.name || "").trim();
+          if (!name) return label + ": informe o nome.";
+
+          var price = Number(p.price);
+          if (!Number.isFinite(price) || price <= 0) {
+            return label + ": preço deve ser numérico e maior que 0.";
+          }
+
+          if (p.compareAt !== "" && p.compareAt != null) {
+            var cmp = Number(p.compareAt);
+            if (!Number.isFinite(cmp) || cmp < 0) {
+              return label + ": preço anterior inválido.";
+            }
+          }
+
+          if (p.isNew && !p.pendingFile && !p.image) {
+            return label + ": imagem obrigatória para produto novo.";
+          }
+
+          var slug = slugify(p.id || name);
+          if (!slug) return label + ": não foi possível gerar um identificador válido.";
+          if (seenIds[slug]) return label + ": ID duplicado (" + slug + ").";
+          seenIds[slug] = true;
+        }
+        return null;
+      }
+
+      async function saveAll(ev) {
+        if (ev) ev.preventDefault();
+        if (!state.site || !state.sha) {
+          showToast("Carregue content/site.json antes de salvar.", "error");
+          return;
+        }
+
+        var errMsg = validateForm();
+        if (errMsg) {
+          showToast(errMsg, "error");
+          return;
+        }
+
+        $("btnSave").disabled = true;
+        $("btnSaveTop").disabled = true;
+
+        try {
+          var nextProducts = [];
+          for (var i = 0; i < state.products.length; i++) {
+            var item = state.products[i];
+            var slug = slugify(item.id || item.name);
+            var imgPath = item.image;
+
+            if (item.pendingFile) {
+              imgPath = await uploadImageToGithub(slug, item.pendingFile);
+            }
+
+            var out = Object.assign({}, item.extra || {});
+            out.id = slug;
+            out.name = item.name.trim();
+            out.price = Number(item.price);
+            if (item.compareAt !== "" && item.compareAt != null && Number(item.compareAt) > 0) {
+              out.compareAt = Number(item.compareAt);
+            } else {
+              delete out.compareAt;
+            }
+            out.image = imgPath;
+
+            var descLines = String(item.description || "")
+              .split(/\n\s*\n/)
+              .map(function (s) { return s.trim(); })
+              .filter(Boolean);
+            if (descLines.length) {
+              out.description = descLines;
+            } else {
+              delete out.description;
+            }
+
+            nextProducts.push(out);
+          }
+
+          var updatedSite = Object.assign({}, state.site, {
+            brand: $("fBrand").value.trim(),
+            pixelId: $("fPixelId").value.trim(),
+            whatsapp: $("fWhatsapp").value.trim(),
+            email: $("fEmail").value.trim(),
+            cnpj: $("fCnpj").value.trim(),
+            razaoSocial: $("fRazaoSocial").value.trim(),
+            address: $("fAddress").value.trim(),
+            checkout: Object.assign({}, state.site.checkout || {}, {
+              url: $("fCheckoutUrl").value.trim()
+            }),
+            products: nextProducts
+          });
+
+          var bodyText = JSON.stringify(updatedSite, null, 2) + "\n";
+          var res = await fetch(ghUrl(SITE_PATH, false), {
+            method: "PUT",
+            headers: ghHeaders(),
+            body: JSON.stringify({
+              message: "admin: atualiza conteúdo",
+              content: utf8ToBase64(bodyText),
+              sha: state.sha,
+              branch: BRANCH
+            })
+          });
+
+          if (!res.ok) {
+            var errBody = await res.json().catch(function () { return {}; });
+            throw new Error(errBody.message || ("HTTP " + res.status));
+          }
+
+          var saved = await res.json();
+          state.sha = saved.content && saved.content.sha ? saved.content.sha : state.sha;
+          state.site = updatedSite;
+          state.products = normalizeProducts(updatedSite.products);
+          renderProducts();
+          showToast("Conteúdo salvo e commit enviado ao GitHub.", "success");
+        } catch (err) {
+          showToast("Erro ao salvar: " + err.message, "error");
+        } finally {
+          $("btnSave").disabled = false;
+          $("btnSaveTop").disabled = false;
+        }
+      }
+
+      function logout() {
+        try {
+          localStorage.removeItem(LS_TOKEN);
+          localStorage.removeItem(LS_OWNER);
+          localStorage.removeItem(LS_REPO);
+        } catch (e) {}
+        state.owner = "";
+        state.repo = "";
+        state.token = "";
+        state.sha = "";
+        state.site = null;
+        state.products = [];
+        $("ghOwner").value = "";
+        $("ghRepo").value = "";
+        $("ghToken").value = "";
+        setConnectedUI(false);
+        showToast("Sessão encerrada e token removido.", "success");
+      }
+
+      function boot() {
+        try {
+          $("ghOwner").value = localStorage.getItem(LS_OWNER) || "";
+          $("ghRepo").value = localStorage.getItem(LS_REPO) || "";
+          $("ghToken").value = localStorage.getItem(LS_TOKEN) || "";
+        } catch (e) {}
+
+        $("btnConnect").addEventListener("click", loadSiteJson);
+        $("btnReload").addEventListener("click", loadSiteJson);
+        $("btnAddProduct").addEventListener("click", addProduct);
+        $("btnSaveTop").addEventListener("click", saveAll);
+        $("editorForm").addEventListener("submit", saveAll);
+        $("btnLogout").addEventListener("click", logout);
+        $("btnClearAuth").addEventListener("click", logout);
+
+        if ($("ghOwner").value && $("ghRepo").value && $("ghToken").value) {
+          loadSiteJson();
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

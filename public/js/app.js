@@ -184,7 +184,7 @@ function renderMegaMenu(dept) {
             .map(
               (p) => `
             <button class="mega-card" data-detail="${p.id}">
-              <img src="${p.img}" alt="${p.name}">
+              <img src="${p.img}" alt="${p.name}" width="72" height="72" loading="lazy">
               <div>
                 <strong>${p.name}</strong>
                 <span>${p.spec}</span>
@@ -366,7 +366,7 @@ function renderLookbook() {
 
   stage.innerHTML = `
     <div class="look-canvas">
-      <img src="${look.img}" alt="${look.alt}" loading="lazy">
+      <img src="${look.img}" alt="${look.alt}" width="900" height="640" loading="lazy">
       ${look.hotspots
         .map(
           (h) => `
@@ -396,7 +396,7 @@ function renderLookbook() {
             if (!p) return '';
             return `
               <div class="look-item-card ${p.id === activeHotspotId ? 'active' : ''}">
-                <img src="${p.img}" alt="${p.name}">
+                <img src="${p.img}" alt="${p.name}" width="64" height="64" loading="lazy">
                 <div>
                   <button style="text-align:left" data-detail="${p.id}"><strong>${p.name}</strong></button>
                   <span>${money(p.price)} · ${money(pixPrice(p.price))} no Pix</span>
@@ -496,7 +496,7 @@ function openPdp(id) {
 
       <div class="pdp-grid">
         <div class="pdp-gallery" id="pdpGallery" title="Clique para ampliar">
-          <img src="${p.img}" alt="${p.name}" id="pdpZoomImg">
+          <img src="${p.img}" alt="${p.name}" id="pdpZoomImg" width="640" height="720" loading="lazy">
           <span class="pdp-zoom-hint">Clique para ampliar</span>
         </div>
 
@@ -633,7 +633,7 @@ function openPdp(id) {
               .map(
                 (r) => `
               <button class="related-mini" data-detail="${r.id}">
-                <img src="${r.img}" alt="${r.name}">
+                <img src="${r.img}" alt="${r.name}" width="56" height="56" loading="lazy">
                 <div>
                   <strong>${r.name}</strong>
                   <span>${money(r.price)}</span>
@@ -792,7 +792,7 @@ function openBagDrawer() {
                 .map(
                   (e) => `
               <div class="bag-item">
-                <img src="${e.product.img}" alt="${e.product.name}">
+                <img src="${e.product.img}" alt="${e.product.name}" width="84" height="96" loading="lazy">
                 <div>
                   <div style="display:flex;justify-content:space-between;gap:8px;">
                     <div>
@@ -831,7 +831,7 @@ function openBagDrawer() {
               .map(
                 (s) => `
               <div style="display:flex;align-items:center;gap:12px;padding:7px 0;">
-                <img src="${s.img}" alt="${s.name}" style="width:46px;height:46px;object-fit:cover;border-radius:4px;">
+                <img src="${s.img}" alt="${s.name}" width="46" height="46" loading="lazy" style="width:46px;height:46px;object-fit:cover;border-radius:4px;">
                 <div style="flex:1;min-width:0;">
                   <strong style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.name}</strong>
                   <span style="font-size:12px;color:var(--ink-secondary);">${money(s.price)}</span>
@@ -867,7 +867,7 @@ function openBagDrawer() {
         }
         <div class="summary-kv total"><span>Total no Pix (5% off)</span><span>${money(totals.afterCoupon * 0.95)}</span></div>
 
-        <button class="btn btn--primary btn--full" ${entries.length ? 'data-checkout' : 'data-close'}>
+        <button class="btn btn--primary btn--full" ${entries.length ? `onclick="goCheckout('produto-1')"` : 'data-close'}>
           ${entries.length ? 'Finalizar pedido' : 'Continuar explorando'} ${icon('arrow')}
         </button>
       </div>
@@ -926,7 +926,7 @@ function openCheckoutModal() {
       ${totals.couponDiscount > 0 ? `<div class="summary-kv" style="color:var(--accent-success);"><span>Cupom ${state.couponCode}</span><span>− ${money(totals.couponDiscount)}</span></div>` : ''}
       <div class="summary-kv total" style="margin:10px 0 20px;"><span>Total final</span><span>${money(totals.total)}</span></div>
 
-      <button class="btn btn--primary btn--full" data-confirm-order>
+      <button class="btn btn--primary btn--full" onclick="goCheckout('produto-1')">
         Confirmar pedido demonstrativo ${icon('arrow')}
       </button>
     </section>
@@ -997,7 +997,7 @@ function openSearchOverlay() {
       .map(
         (p) => `
       <button class="search-result-item" data-detail="${p.id}">
-        <img src="${p.img}" alt="${p.name}">
+        <img src="${p.img}" alt="${p.name}" width="52" height="52" loading="lazy">
         <div style="flex:1;min-width:0;">
           <strong style="display:block;font-size:14px;">${p.name}</strong>
           <span style="font-size:12px;color:var(--ink-secondary);">${p.group} · ${p.category} · ★ ${p.rating.toFixed(1)}</span>

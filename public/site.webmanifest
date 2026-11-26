@@ -1,0 +1,14 @@
+{
+  "name": "MOVA",
+  "short_name": "MOVA",
+  "theme_color": "#111",
+  "background_color": "#fff",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

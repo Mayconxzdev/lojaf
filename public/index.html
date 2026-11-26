@@ -4,72 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f1713">
-  <meta name="description" content="MOVA — Loja flagship de artigos esportivos e universo infantil com curadoria unificada.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%230f1713'/%3E%3Cpath fill='%23c45630' d='M4 23 11 7h6l-5 12 8-6h6L15 26h-5l3-9-5 6Z'/%3E%3C/svg%3E">
-  <title>MOVA — Loja Oficial de Esportes &amp; Infantil</title>
+  <meta name="description" content="NOME DA LOJA — Loja oficial de artigos esportivos e universo infantil.">
+  <title>Loja Oficial — NOME DA LOJA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/tokens.css">
-  <link rel="stylesheet" href="styles/main.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/assets/consent.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="/assets/cloak.js" defer></script>
+  <style>
+    .footer-legal { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 20px; padding-top: 16px; font-size: 12px; color: var(--ink-on-dark-muted); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+    .footer-legal-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    .footer-legal-links a { color: var(--ink-on-dark-muted); text-decoration: none; }
+    .footer-legal-links a:hover { color: #fff; text-decoration: underline; }
+    .product-name { display: block; text-decoration: none; color: inherit; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#catalogo">Ir para o catálogo</a>
 
-  <!-- Flagship Sticky Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="MOVA, início">
+      <a class="brand" href="#inicio" aria-label="NOME DA LOJA, início">
         <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
           <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
         </svg>
-        <span>mova.</span>
+        <span>NOME DA LOJA</span>
       </a>
 
       <nav class="main-nav" aria-label="Navegação principal">
-        <button class="nav-item" data-mega-trigger="Esportes">Esportes <span data-icon="chevron"></span></button>
-        <button class="nav-item" data-mega-trigger="Infantil">Infantil <span data-icon="chevron"></span></button>
-        <button class="nav-item" data-go-group="Lançamento">Lançamentos</button>
-        <button class="nav-item" data-go-group="Mais vendido">Mais Vendidos</button>
+        <a class="nav-item" href="#catalogo">Catálogo</a>
+        <a class="nav-item" href="/paginas/quem-somos.html">Quem Somos</a>
+        <a class="nav-item" href="/paginas/envio.html">Envio</a>
+        <a class="nav-item" href="/paginas/contato.html">Contato</a>
       </nav>
-
-      <div class="header-actions">
-        <button class="search-trigger" id="searchBtn" aria-label="Buscar produtos">
-          <span data-icon="search"></span>
-          <span>Buscar</span>
-          <kbd>/</kbd>
-        </button>
-
-        <button class="icon-btn" id="ordersBtn" aria-label="Meus pedidos">
-          <span data-icon="user"></span>
-          <span class="badge" id="ordersCount" data-empty="true">0</span>
-        </button>
-
-        <button class="icon-btn" id="favBtn" aria-label="Favoritos">
-          <span data-icon="heart"></span>
-          <span class="badge" id="favCount" data-empty="true">0</span>
-        </button>
-
-        <button class="icon-btn" id="cartBtn" aria-label="Abrir sacola">
-          <span data-icon="bag"></span>
-          <span class="badge" id="cartCount" data-empty="true">0</span>
-        </button>
-      </div>
     </div>
   </header>
 
-  <!-- Mega-Menu Dropdown -->
-  <div class="mega-menu" id="megaMenu" aria-label="Menu de departamentos"></div>
-
   <main id="inicio">
-    <!-- Act I: 100vh Cinematic Hero Stage -->
     <section class="hero-cinema" aria-labelledby="heroTitle">
       <div class="hero-stage-media">
-        <img class="hero-slide-img active" src="assets/esporte.webp" alt="Atleta correndo em pista ao amanhecer" fetchpriority="high">
-        <img class="hero-slide-img" src="assets/infantil.webp" alt="Crianças brincando de futebol no parque">
+        <img class="hero-slide-img active" src="/assets/esporte.webp" alt="Atleta correndo em pista ao amanhecer" width="1600" height="900" fetchpriority="high">
+        <img class="hero-slide-img" src="/assets/infantil.webp" alt="Crianças brincando de futebol no parque" width="1600" height="900" loading="lazy">
       </div>
 
       <div class="container hero-grid">
@@ -80,25 +60,21 @@
             Tênis leves, hidratação térmica e equipamentos de treino pensados para quem corre cedo e vive em movimento.
           </p>
           <div class="hero-cta-row hero-anim">
-            <button class="btn btn--volt magnetic" id="heroPrimaryCta" data-go-group="Esportes">
-              Explorar Esportes <span data-icon="arrow"></span>
-            </button>
-            <button class="btn btn--glass" id="heroSecondaryCta" data-go-group="Lançamento">
-              Ver lançamentos
-            </button>
+            <a class="btn btn--volt" href="#catalogo">Explorar catálogo</a>
+            <a class="btn btn--glass" href="/paginas/quem-somos.html">Sobre a marca</a>
           </div>
         </div>
 
         <div class="hero-switcher hero-anim" role="tablist" aria-label="Alternar coleção em destaque">
-          <button class="scene-card active" data-scene="0" role="tab" aria-selected="true">
-            <img class="scene-card-thumb" src="assets/esporte.webp" alt="">
+          <button type="button" class="scene-card active" data-scene="0" role="tab" aria-selected="true">
+            <img class="scene-card-thumb" src="/assets/esporte.webp" alt="Miniatura coleção Esportes" width="80" height="80" loading="lazy">
             <span class="scene-card-index">01 / Esportes</span>
             <strong>Performance &amp; Quadra</strong>
             <span class="scene-card-bar"></span>
           </button>
 
-          <button class="scene-card" data-scene="1" role="tab" aria-selected="false">
-            <img class="scene-card-thumb" src="assets/infantil.webp" alt="">
+          <button type="button" class="scene-card" data-scene="1" role="tab" aria-selected="false">
+            <img class="scene-card-thumb" src="/assets/infantil.webp" alt="Miniatura coleção Infantil" width="80" height="80" loading="lazy">
             <span class="scene-card-index">02 / Infantil</span>
             <strong>Brincar &amp; Mobilidade</strong>
             <span class="scene-card-bar"></span>
@@ -107,163 +83,117 @@
       </div>
     </section>
 
-    <!-- Operational Trust & Benefits Strip -->
     <div class="benefits-strip">
       <div class="container benefits-inner">
-        <span><span data-icon="truck"></span> <strong>Frete grátis</strong> acima de R$ 250</span>
-        <span><span data-icon="tag"></span> <strong>5% OFF no Pix</strong> ou até 6× sem juros</span>
-        <span><span data-icon="spark"></span> Cupom <strong>MOVA10</strong> para 10% OFF</span>
-        <span><span data-icon="shield"></span> Primeira troca gratuita em 30 dias</span>
+        <span><strong>Envio rápido</strong> com rastreamento</span>
+        <span><strong>5% OFF no Pix</strong> ou parcelamento em até 12x</span>
+        <span><strong>Compra protegida</strong> e checkout criptografado</span>
+        <span><strong>Troca garantida</strong> conforme CDC</span>
       </div>
     </div>
 
-    <!-- Navigation by Sport & Childhood Phase -->
-    <section class="categories-section gs-reveal" aria-labelledby="catHeading">
+    <section class="catalog-section" id="catalogo" aria-labelledby="catalogTitle">
       <div class="container">
-        <div class="section-header-row">
+        <div class="section-header-row" style="margin-bottom:24px;">
           <div>
-            <div class="kicker">Navegue por universo</div>
-            <h2 class="display-h2" id="catHeading">Escolha pela <em>rotina</em>.</h2>
-          </div>
-        </div>
-        <div class="categories-rail" id="categoriesRail"></div>
-      </div>
-    </section>
-
-    <!-- Drops da Semana Horizontal Carousel -->
-    <section class="drops-section gs-reveal" aria-labelledby="dropsHeading">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <div class="kicker">Curadoria da semana</div>
-            <h2 class="display-h2" id="dropsHeading">Lançamentos &amp; <em>Mais Vendidos</em>.</h2>
-          </div>
-          <div class="carousel-controls">
-            <button class="circle-nav" id="dropsPrev" aria-label="Anterior"><span data-icon="arrowLeft"></span></button>
-            <button class="circle-nav" id="dropsNext" aria-label="Próximo"><span data-icon="arrow"></span></button>
-          </div>
-        </div>
-        <div class="drops-track" id="dropsTrack"></div>
-      </div>
-    </section>
-
-    <!-- Main Catalog (16 Products + Faceted Filters + Quick-Size Hover) -->
-    <section class="catalog-section gs-reveal" id="catalogo" aria-labelledby="catalogTitle">
-      <div class="container">
-        <div class="section-header-row" style="margin-bottom:10px;">
-          <div>
-            <div class="kicker">Loja unificada</div>
+            <div class="kicker">Loja oficial</div>
             <h2 class="display-h2" id="catalogTitle">Catálogo completo.</h2>
           </div>
-          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-secondary);" id="resultsCount" aria-live="polite">16 produtos</span>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-secondary);">1 produto</span>
         </div>
 
-        <div class="catalog-toolbar">
-          <div class="pill-group" role="group" aria-label="Filtrar por coleção">
-            <button class="pill active" data-filter-group="Todos" aria-pressed="true">Todos <span class="pill-count">16</span></button>
-            <button class="pill" data-filter-group="Esportes" aria-pressed="false">Esportes <span class="pill-count">8</span></button>
-            <button class="pill" data-filter-group="Infantil" aria-pressed="false">Infantil <span class="pill-count">8</span></button>
-            <button class="pill" data-filter-group="Lançamento" aria-pressed="false">Lançamentos</button>
-            <button class="pill" data-filter-group="Mais vendido" aria-pressed="false">Mais vendidos</button>
-            <button class="pill" data-filter-group="Favoritos" aria-pressed="false">Favoritos <span class="pill-count" id="favPillCount"></span></button>
-          </div>
-
-          <div class="toolbar-controls">
-            <button class="filter-drawer-btn" id="filterDrawerBtn">
-              <span data-icon="sliders"></span> Filtros
-            </button>
-
-            <label class="inline-search">
-              <span data-icon="search"></span>
-              <input id="inlineSearch" type="search" placeholder="Filtrar catálogo..." aria-label="Filtrar catálogo">
-            </label>
-
-            <select class="sort-select" id="sort" aria-label="Ordenar produtos">
-              <option value="featured">Em destaque</option>
-              <option value="rating">Melhor avaliados</option>
-              <option value="low">Menor preço</option>
-              <option value="high">Maior preço</option>
-              <option value="name">Nome A–Z</option>
-            </select>
-          </div>
+        <div class="products-grid" id="products">
+          <article class="product-card">
+            <div class="product-media">
+              <a class="product-media-btn" href="/produto/produto-1.html" aria-label="Ver NOME DO PRODUTO">
+                <img src="/assets/img/produto-1.webp" alt="NOME DO PRODUTO" width="480" height="540" loading="lazy">
+              </a>
+            </div>
+            <div class="product-info">
+              <a class="product-name" href="/produto/produto-1.html">NOME DO PRODUTO</a>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 97,90</span>
+                    <span class="price-old">R$ 197,90</span>
+                  </div>
+                  <div class="price-installment">até 12x de R$ 8,16</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:12px;">
+                <a class="btn btn--ghost" style="flex:1;justify-content:center;" href="/produto/produto-1.html">Ver detalhes</a>
+                <button type="button" class="btn btn--primary" style="flex:1;justify-content:center;" onclick="goCheckout('produto-1')">Comprar</button>
+              </div>
+            </div>
+          </article>
         </div>
-
-        <div class="active-filters-bar" id="activeFiltersBar"></div>
-        <div class="products-grid" id="products"></div>
-      </div>
-    </section>
-
-    <!-- Act III: Interactive Shop The Look (Hotspots) -->
-    <section class="lookbook-section gs-reveal" aria-labelledby="lookHeading">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <div class="kicker">Compre o look · Toque nos pontos</div>
-            <h2 class="display-h2" id="lookHeading">Cenas em <em>movimento</em>.</h2>
-          </div>
-          <div class="lookbook-tabs">
-            <button class="pill active" data-look-tab="0">01 · Performance</button>
-            <button class="pill" data-look-tab="1">02 · Infância</button>
-          </div>
-        </div>
-
-        <div class="look-stage" id="lookStage"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="#inicio" aria-label="MOVA, voltar ao topo">
-            <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
-              <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
-            </svg>
-            <span>mova.</span>
-          </a>
-          <p>Equipamentos esportivos e brinquedos táteis desenhados para acompanhar toda a família — da pista de atletismo ao tapete da sala.</p>
-        </div>
-
-        <div class="footer-col">
-          <h3>Departamentos</h3>
-          <nav>
-            <button data-go-group="Esportes">Esportes (8)</button>
-            <button data-go-group="Infantil">Infantil (8)</button>
-            <button data-go-group="Lançamento">Lançamentos</button>
-            <button data-go-group="Mais vendido">Mais vendidos</button>
-          </nav>
-        </div>
-
-        <div class="footer-col">
-          <h3>Sua conta</h3>
-          <nav>
-            <button onclick="document.getElementById('ordersBtn').click()">Meus pedidos</button>
-            <button onclick="document.getElementById('favBtn').click()">Favoritos</button>
-            <button onclick="document.getElementById('cartBtn').click()">Sacola</button>
-          </nav>
-        </div>
-
-        <div class="footer-col">
-          <h3>Receba os drops</h3>
-          <p style="font-size:13px;color:var(--ink-on-dark-muted);">Ganhe 10% OFF com o cupom <strong style="color:var(--accent-volt)">MOVA10</strong>.</p>
-          <form class="newsletter-form" id="newsletterForm">
-            <input type="email" required placeholder="seu@email.com" aria-label="Seu e-mail">
-            <button type="submit">Entrar</button>
-          </form>
-        </div>
+      <div class="footer-brand" style="margin-bottom:20px;">
+        <a class="brand" href="/" aria-label="NOME DA LOJA, início">
+          <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
+            <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
+          </svg>
+          <span>NOME DA LOJA</span>
+        </a>
+        <p>Equipamentos esportivos e brinquedos táteis desenhados para acompanhar toda a família — da pista de atletismo ao tapete da sala.</p>
       </div>
 
-      <div class="footer-bottom">
-        <span>© MOVA — Loja Flagship Conceitual (Esportes &amp; Infantil).</span>
-        <span>Catálogo e checkout demonstrativos · Imagens editoriais originais</span>
+      <div class="footer-legal">
+        <span>RAZAO SOCIAL LTDA — CNPJ 00.000.000/0001-00 — Rua X, 000 - Cidade/UF - CEP 00000-000</span>
+        <nav class="footer-legal-links" aria-label="Links institucionais">
+          <a href="/paginas/privacidade.html">Privacidade</a>
+          <a href="/paginas/termos.html">Termos</a>
+          <a href="/paginas/trocas.html">Trocas e Devoluções</a>
+          <a href="/paginas/envio.html">Envio</a>
+          <a href="/paginas/contato.html">Contato</a>
+          <a href="/paginas/quem-somos.html">Quem Somos</a>
+        </nav>
       </div>
     </div>
   </footer>
 
-  <div class="overlay" id="overlay" aria-hidden="true"></div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="consent-bar" role="region" aria-label="Aviso de cookies">
+    <p>Utilizamos cookies para funcionamento do site e mensuração de acessos. Consulte nossa <a href="/paginas/privacidade.html">Política de Privacidade</a>.</p>
+    <button type="button" class="consent-accept" onclick="acceptConsent()">Aceitar</button>
+  </div>
 
-  <script type="module" src="js/app.js"></script>
+  <script src="/assets/config.js"></script>
+  <script src="/assets/util.js"></script>
+  <script src="/assets/checkout.js"></script>
+  <script src="/assets/pixel.js"></script>
+  <script>
+    (function () {
+      var S = window.STORE || {};
+      var bar = document.getElementById("consent-bar");
+      var accepted = false;
+      try { accepted = localStorage.getItem("_consent") === "yes"; } catch (e) {}
+      if (bar && (accepted || !S.consentRequired)) bar.remove();
+
+      var header = document.querySelector(".site-header");
+      function syncHeader() {
+        if (header) header.classList.toggle("solid", window.scrollY > 40);
+      }
+      window.addEventListener("scroll", syncHeader, { passive: true });
+      syncHeader();
+
+      var imgs = document.querySelectorAll(".hero-slide-img");
+      var tabs = document.querySelectorAll(".scene-card");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var idx = Number(tab.getAttribute("data-scene") || 0);
+          imgs.forEach(function (im, i) { im.classList.toggle("active", i === idx); });
+          tabs.forEach(function (tb, i) {
+            tb.classList.toggle("active", i === idx);
+            tb.setAttribute("aria-selected", String(i === idx));
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
