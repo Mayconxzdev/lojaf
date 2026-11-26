@@ -1,0 +1,17 @@
+MOVA — Loja Flagship Unificada: Esportes & Infantil (v2)
+
+Execução local:
+  python -m http.server 8000
+  Acesse: http://localhost:8000
+
+Arquitetura:
+  index.html         — Documento semântico + GSAP 3 + ScrollTrigger + Lenis Smooth Scroll
+  styles/tokens.css  — Design tokens autorais (obsidiana, linho, pinho profundo, terracota, volt)
+  styles/main.css    — Layout flagship, Hero 100vh, Mega-Menu, Quick-Size Hover, Shop the Look, PDP, Drawers
+  js/catalog.js      — 16 produtos reais (8 Esportes + 8 Infantil), 6 categorias, 2 cenas Shop the Look
+  js/store.js        — Estado persistente (sacola, favoritos, cupom MOVA10, histórico de pedidos, simulador CEP, Pix/6x)
+  js/motion.js       — Lenis inercial + GSAP ScrollTrigger + entrada mascarada + CTAs magnéticos
+  js/app.js          — Controlador interativo completo
+  assets/            — 19 arquivos WebP otimizados (16 produtos + 3 cenas editoriais) sem marcas de terceiros
+
+Validação registrada em VALIDACAO.txt.

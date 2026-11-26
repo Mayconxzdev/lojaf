@@ -1,0 +1,21 @@
+Validação Real — MOVA Flagship Store v2 (Chromium via Playwright em http://localhost:8766)
+
+Motor de Motion & Performance:
+- GSAP 3.12.7 + ScrollTrigger carregados e ativos
+- Lenis 1.1.20 Smooth Scroll ativo (com respeito a prefers-reduced-motion)
+- Fontes carregadas: Instrument Serif, Plus Jakarta Sans, IBM Plex Mono
+
+Matriz Visual & Responsiva:
+- 1440px desktop: sem overflow horizontal, Hero 100vh + Mega-Menu + 16 cards + Shop the Look + PDP verificados visualmente
+- 390px mobile: sem overflow horizontal (scrollWidth 375 <= 390), hero + switcher + header verificados visualmente
+- 19/19 ativos WebP originais carregados sem placeholders ou logos de terceiros
+
+Fluxos E2E Validados na Interface:
+- Mega-Menu Esportes/Infantil: abertura por hover/click com contagem real por categoria
+- Catálogo completo: 16 produtos (8 Esportes, 8 Infantil), busca "bola" = 2 resultados
+- Compra rápida no hover do card (Quick-Size): seleção de tamanho "41" adicionada direto à sacola
+- Shop the Look: hotspots interativos + "Adicionar look completo (3 itens)" -> sacola atualizada para 4 itens
+- Sacola inteligente: barra de frete grátis (R$ 250), cupom MOVA10 (10% off) aplicado com sucesso
+- Checkout & Histórico: escolha Pix (5% off) vs Cartão (6x sem juros), pedido confirmado (REF. MOVA-XXXX) e salvo em Meus Pedidos
+- PDP completa: zoom na foto, cor + tamanho + guia de medidas + simulador CEP (01310-100 -> Entrega Padrão e MOVA Express) + especificações + avaliações + fechamento por Escape
+- Favicon SVG inline adicionado (0 erros de console)
