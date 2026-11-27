@@ -1,21 +1,19 @@
-Validação Real — MOVA Flagship Store v2 (Chromium via Playwright em http://localhost:8766)
+Validação Real — Stylecompany Flagship 16 Produtos (Chromium via Playwright em http://127.0.0.1:8788)
 
-Motor de Motion & Performance:
-- GSAP 3.12.7 + ScrollTrigger carregados e ativos
-- Lenis 1.1.20 Smooth Scroll ativo (com respeito a prefers-reduced-motion)
-- Fontes carregadas: Instrument Serif, Plus Jakarta Sans, IBM Plex Mono
+Arquitetura, Mídia e Build:
+- Marca: Stylecompany | 2 Universos completos: Esportes (8 itens) + Infantil (8 itens) = 16 produtos em content/site.json
+- node build.mjs gera config.js, index.html, sitemap.xml, 6 páginas legais (real/seguro) e 16 páginas de produto (real/seguro + alias produto-1.html)
+- Fotografia real licenciada em public/assets/real/*.webp (atribuições em docs/ATRIBUICOES-MIDIA.md) + estúdio unificado em public/assets/*.webp
+- Design System documentado em DESIGN.md (tokens.css + main.css + consent.css + flagship.js + GSAP/ScrollTrigger/Lenis locais)
 
-Matriz Visual & Responsiva:
-- 1440px desktop: sem overflow horizontal, Hero 100vh + Mega-Menu + 16 cards + Shop the Look + PDP verificados visualmente
-- 390px mobile: sem overflow horizontal (scrollWidth 375 <= 390), hero + switcher + header verificados visualmente
-- 19/19 ativos WebP originais carregados sem placeholders ou logos de terceiros
+Matriz Visual & Responsiva (45/45 combinações aprovadas):
+- 9 rotas x 5 viewports (360x800, 390x844, 768x1024, 1024x768, 1440x900)
+- 0 overflow horizontal, 0 requisições locais >= 400, 0 erros JS/console, 0 emojis em toda a interface
 
-Fluxos E2E Validados na Interface:
-- Mega-Menu Esportes/Infantil: abertura por hover/click com contagem real por categoria
-- Catálogo completo: 16 produtos (8 Esportes, 8 Infantil), busca "bola" = 2 resultados
-- Compra rápida no hover do card (Quick-Size): seleção de tamanho "41" adicionada direto à sacola
-- Shop the Look: hotspots interativos + "Adicionar look completo (3 itens)" -> sacola atualizada para 4 itens
-- Sacola inteligente: barra de frete grátis (R$ 250), cupom MOVA10 (10% off) aplicado com sucesso
-- Checkout & Histórico: escolha Pix (5% off) vs Cartão (6x sem juros), pedido confirmado (REF. MOVA-XXXX) e salvo em Meus Pedidos
-- PDP completa: zoom na foto, cor + tamanho + guia de medidas + simulador CEP (01310-100 -> Entrega Padrão e MOVA Express) + especificações + avaliações + fechamento por Escape
-- Favicon SVG inline adicionado (0 erros de console)
+Jornadas E2E e Contrato (docs/contrato.md):
+- Mega-menu Esportes/Infantil, filtros por modalidade/fase, Busca Spotlight (/), Favoritos, Quick-Add por tamanho
+- PDP Sheet e PDP estática com galeria multi-foto, zoom, simulador de CEP (01310-100), especificações e avaliações
+- Lookbook interativo "Cenas em movimento" com hotspots e adição do look completo
+- Sacola 100dvh com barra de frete grátis, cupom STYLE10, cálculo Pix 5% OFF, resumo de pedido e buildCheckout() com UTMs/fbclid
+- /seguro/* sem cloak.js, sem urgência/countdown, com <dl> #infoHeading e catálogo seguro de 16 itens
+- /admin/ (Stylecompany Studio) preservando todos os IDs e integração GitHub Contents API

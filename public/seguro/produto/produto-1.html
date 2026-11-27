@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f1713">
-  <meta name="description" content="NOME DO PRODUTO — NOME DA LOJA.">
-  <title>NOME DO PRODUTO — NOME DA LOJA</title>
+  <meta name="theme-color" content="#0e1110">
+  <meta name="description" content="Tênis de Corrida Pista 01 — Stylecompany.">
+  <title>Tênis de Corrida Pista 01 — Stylecompany</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,53 +15,17 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="robots" content="noindex, nofollow">
-  <style>
-    .safe-main { padding: 120px 0 84px; }
-    .safe-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
-    .safe-media { background: var(--bg-surface); border: 1px solid var(--rule-subtle); border-radius: 10px; overflow: hidden; }
-    .safe-media img { width: 100%; aspect-ratio: 4 / 4; object-fit: cover; display: block; }
-    .safe-title { font-family: var(--font-display, "Instrument Serif", serif); font-size: clamp(32px, 4vw, 48px); line-height: 1.08; margin: 10px 0 14px; color: var(--ink-primary); }
-    .safe-price-box { padding: 18px 0; border-top: 1px solid var(--rule-subtle); border-bottom: 1px solid var(--rule-subtle); margin: 18px 0 22px; }
-    .safe-price-row { display: flex; align-items: baseline; gap: 12px; }
-    .safe-price-current { font-size: 30px; font-weight: 800; color: var(--ink-primary); font-variant-numeric: tabular-nums; }
-    .safe-price-old { font-size: 16px; color: var(--ink-tertiary); text-decoration: line-through; }
-    .safe-installments { font-size: 13.5px; color: var(--ink-secondary); margin-top: 6px; }
-    .safe-desc p { font-size: 15px; line-height: 1.7; color: var(--ink-secondary); margin-bottom: 14px; }
-    .safe-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 30px; }
-    .safe-info { border: 1px solid var(--rule-subtle); border-radius: 8px; padding: 20px; background: var(--bg-surface); }
-    .safe-info h2 { font-size: 16px; font-weight: 700; margin: 0 0 12px; color: var(--ink-primary); }
-    .safe-info dl { display: grid; grid-template-columns: 180px 1fr; gap: 8px 16px; margin: 0; font-size: 14px; }
-    .safe-info dt { font-weight: 600; color: var(--ink-primary); }
-    .safe-info dd { margin: 0; color: var(--ink-secondary); }
-    .safe-catalog { margin-top: 56px; }
-    .safe-catalog h2 { font-size: 22px; margin: 0 0 20px; }
-    .safe-catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
-    .safe-card { border: 1px solid var(--rule-subtle); border-radius: 8px; overflow: hidden; background: var(--bg-surface); }
-    .safe-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
-    .safe-card-body { padding: 14px; }
-    .safe-card-body h3 { font-size: 15px; margin: 0 0 6px; }
-    .safe-card-price { font-weight: 700; margin: 0 0 12px; }
-    .footer-legal { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 20px; padding-top: 16px; font-size: 12px; color: var(--ink-on-dark-muted); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
-    .footer-legal-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
-    .footer-legal-links a { color: var(--ink-on-dark-muted); text-decoration: none; }
-    .footer-legal-links a:hover { color: #fff; text-decoration: underline; }
-    @media (max-width: 820px) {
-      .safe-hero { grid-template-columns: 1fr; gap: 28px; }
-      .safe-info dl { grid-template-columns: 1fr; gap: 4px; }
-      .safe-info dd { margin-bottom: 10px; }
-    }
-  </style>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-  <header class="site-header solid">
+  <header class="site-header solid" data-always-solid="1">
     <div class="container header-inner">
-      <a class="brand" href="/seguro/" aria-label="NOME DA LOJA, início">
+      <a class="brand" href="/seguro/" aria-label="Stylecompany, início">
         <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
           <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
         </svg>
-        <span>NOME DA LOJA</span>
+        <span>Stylecompany</span>
       </a>
 
       <nav class="main-nav" aria-label="Navegação principal">
@@ -70,49 +34,80 @@
         <a class="nav-item" href="/seguro/paginas/envio.html">Envio</a>
         <a class="nav-item" href="/seguro/paginas/contato.html">Contato</a>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" class="nav-toggle" data-nav-toggle aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
+
+  <div class="mobile-drawer" id="mobileNav" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu principal">
+    <div class="mobile-drawer-panel">
+      <div>
+        <div class="mobile-drawer-head">
+          <span class="brand"><svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
+        </svg><span>Stylecompany</span></span>
+          <button type="button" class="mobile-drawer-close" data-nav-close aria-label="Fechar menu">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <nav class="mobile-drawer-nav" aria-label="Navegação mobile">
+        <a href="/seguro/">Início</a>
+        <a href="/seguro/paginas/quem-somos.html">Quem Somos</a>
+        <a href="/seguro/paginas/envio.html">Envio</a>
+        <a href="/seguro/paginas/contato.html">Contato</a>
+        </nav>
+      </div>
+      <div class="mobile-drawer-foot">
+        <div>STYLECOMPANY COMERCIO E CURADORIA LTDA</div>
+        <div>contato@stylecompany.com.br</div>
+      </div>
+    </div>
+  </div>
 
   <main id="conteudo" class="safe-main">
     <div class="container">
       <section class="safe-hero" aria-labelledby="prodName">
         <div class="safe-media">
-          <img id="prodImg" src="/assets/img/produto-1.webp" alt="NOME DO PRODUTO" width="800" height="800">
+          <img id="prodImg" src="/assets/tenis.webp" alt="Tênis de Corrida Pista 01" width="800" height="800">
         </div>
 
         <div>
-          <div class="kicker">Produto · ID produto-1</div>
-          <h1 class="safe-title" id="prodName">NOME DO PRODUTO</h1>
+          <div class="kicker">Produto · ID tenis-corrida-pista-01</div>
+          <h1 class="safe-title" id="prodName">Tênis de Corrida Pista 01</h1>
 
           <div class="safe-price-box">
             <div class="safe-price-row">
-              <span class="safe-price-current" id="prodPrice">R$ 97,90</span>
-              <span class="safe-price-old">R$ 197,90</span>
+              <span class="safe-price-current" id="prodPrice">R$ 249,90</span>
+              <span class="safe-price-old">R$ 289,90</span>
             </div>
-            <div class="safe-installments" id="prodInstallments">Em até 12x de R$ 8,16 no cartão</div>
+            <div class="safe-installments" id="prodInstallments">Em até 6x de R$ 41,65 no cartão</div>
           </div>
 
           <div class="safe-desc">
-            <p>Item de linha regular da loja NOME DA LOJA. Produzido com materiais selecionados e acabamento padrão de fábrica para uso cotidiano.</p>
-            <p>Acabamento reforçado, embalagem individual lacrada e envio com código de rastreamento após a confirmação do pedido.</p>
-            <p>As especificações de tamanho, composição e cuidados de conservação constam na etiqueta e na embalagem do item.</p>
+            <p>Construído para transitar do treino matinal na pista ao ritmo urbano com leveza real. O cabedal em trama engineered mesh sem costuras internas envolve o médio-pé com ventilação contínua.</p>
+            <p>A entressola de dupla densidade entrega amortecimento progressivo e retorno responsivo com drop equilibrado de 8 mm, protegendo articulações em rodagens de 5 km a 21 km.</p>
+            <p>Solado em composto de borracha de alta abrasão com zonas de tração direcional para aderência firme no asfalto seco, úmido ou na pista sintética.</p>
           </div>
 
           <div class="safe-actions">
-            <button type="button" class="btn btn--primary btn--full" onclick="goCheckout('produto-1')">Comprar</button>
+            <button type="button" class="btn btn--primary btn--full" onclick="goCheckout('tenis-corrida-pista-01')">Comprar</button>
           </div>
 
           <section class="safe-info" aria-labelledby="infoHeading">
             <h2 id="infoHeading">Informações</h2>
             <dl>
               <dt>Conteúdo da embalagem</dt>
-              <dd>1 unidade do produto em embalagem lacrada e folheto informativo.</dd>
+              <dd>1 par de Tênis Pista 01 em caixa reciclável com palmilha anatômica removível.</dd>
               <dt>Modo de uso</dt>
-              <dd>Utilizar conforme orientações impressas na embalagem. Higienizar com pano úmido e sabão neutro e secar à sombra.</dd>
+              <dd>Ajustar cadarços com firmeza moderada. Limpar com escova macia, água fria e sabão neutro; secar à sombra.</dd>
               <dt>Validade</dt>
-              <dd>Indeterminada para artigos não perecíveis. Para lotes com validade definida, consultar a data impressa na embalagem.</dd>
+              <dd>Indeterminada (garantia legal de 90 dias contra defeitos de fabricação).</dd>
               <dt>Origem</dt>
-              <dd>Nacional / Importado conforme lote, distribuído por RAZAO SOCIAL LTDA.</dd>
+              <dd>Desenvolvido para Stylecompany · Distribuído no Brasil.</dd>
             </dl>
           </section>
         </div>
@@ -123,18 +118,43 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-brand" style="margin-bottom:20px;">
-        <a class="brand" href="/seguro/" aria-label="NOME DA LOJA, início">
-          <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
-            <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
-          </svg>
-          <span>NOME DA LOJA</span>
-        </a>
-        <p>Equipamentos esportivos e brinquedos táteis desenhados para acompanhar toda a família — da pista de atletismo ao tapete da sala.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/seguro/" aria-label="Stylecompany, início">
+            <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
+        </svg>
+            <span>Stylecompany</span>
+          </a>
+          <p>Equipamentos esportivos de performance e criações infantis táteis desenhados para acompanhar toda a família — da pista de atletismo ao cotidiano dentro de casa.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Universos</h3>
+          <nav aria-label="Departamentos">
+            <a href="/seguro/">Catálogo (16)</a>
+            <a href="/seguro/paginas/quem-somos.html">Quem Somos</a>
+            <a href="/seguro/paginas/envio.html">Política de Envio</a>
+            <a href="/seguro/paginas/trocas.html">Trocas e Devoluções</a>
+          </nav>
+        </div>
+
+        <div class="footer-col">
+          <h3>Atendimento</h3>
+          <nav aria-label="Suporte">
+            <a href="/seguro/paginas/contato.html">Canais oficiais</a>
+            <a href="mailto:contato@stylecompany.com.br">contato@stylecompany.com.br</a>
+          </nav>
+        </div>
+
+        <div class="footer-col">
+          <h3>Dados cadastrais</h3>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--ink-on-dark-muted);">STYLECOMPANY COMERCIO E CURADORIA LTDA<br>CNPJ 00.000.000/0001-00<br>Av. Brigadeiro Faria Lima, 2000 - São Paulo/SP - CEP 01451-000</p>
+        </div>
       </div>
 
       <div class="footer-legal">
-        <span>RAZAO SOCIAL LTDA — CNPJ 00.000.000/0001-00 — Rua X, 000 - Cidade/UF - CEP 00000-000</span>
+        <span>STYLECOMPANY COMERCIO E CURADORIA LTDA — CNPJ 00.000.000/0001-00 — Av. Brigadeiro Faria Lima, 2000 - São Paulo/SP - CEP 01451-000</span>
         <nav class="footer-legal-links" aria-label="Links institucionais">
           <a href="/seguro/paginas/privacidade.html">Privacidade</a>
           <a href="/seguro/paginas/termos.html">Termos</a>
@@ -148,7 +168,7 @@
   </footer>
 
   <div id="consent-bar" role="region" aria-label="Aviso de cookies">
-    <p>Utilizamos cookies para funcionamento do site e mensuração de acessos. Consulte nossa <a href="/seguro/paginas/privacidade.html">Política de Privacidade</a>.</p>
+    <p>Utilizamos cookies para funcionamento da loja e mensuração de acessos. Consulte nossa <a href="/seguro/paginas/privacidade.html">Política de Privacidade</a>.</p>
     <button type="button" class="consent-accept" onclick="acceptConsent()">Aceitar</button>
   </div>
 
@@ -167,10 +187,11 @@
   </script>
   <script>
   document.addEventListener("DOMContentLoaded", function () {
-    var p = (window.STORE && window.STORE.products || []).filter(function (x) { return x.id === "produto-1"; })[0] || window.STORE.products[0];
+    var p = (window.STORE && window.STORE.products || []).filter(function (x) { return x.id === "tenis-corrida-pista-01"; })[0] || window.STORE.products[0];
     if (window.loadPixel) window.loadPixel();
     if (p && window.trackOnce) window.trackOnce("ViewContent", { content_ids: [p.id], content_type: "product", value: p.price, currency: window.STORE.currency });
   });
   </script>
+  <script src="/assets/flagship.js" defer></script>
 </body>
 </html>

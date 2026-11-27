@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f1713">
-  <meta name="description" content="Quem Somos — NOME DA LOJA.">
-  <title>Quem Somos — NOME DA LOJA</title>
+  <meta name="theme-color" content="#0e1110">
+  <meta name="description" content="Quem Somos — Stylecompany.">
+  <title>Quem Somos — Stylecompany</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,30 +16,17 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="robots" content="noindex, nofollow">
   <script src="/assets/cloak.js" defer></script>
-  <style>
-    .legal-main { padding: 124px 0 88px; min-height: 70vh; }
-    .legal-article { max-width: 820px; margin: 0 auto; }
-    .legal-updated { font-family: var(--font-mono); font-size: 12px; color: var(--ink-tertiary); margin: 8px 0 32px; display: block; }
-    .legal-article h2 { font-size: 20px; font-weight: 700; margin: 32px 0 10px; color: var(--ink-primary); }
-    .legal-article p, .legal-article li { font-size: 15px; line-height: 1.7; color: var(--ink-secondary); margin-bottom: 12px; }
-    .legal-article ul { padding-left: 20px; margin-bottom: 16px; }
-    .legal-article a { color: var(--ink-primary); text-decoration: underline; text-underline-offset: 2px; }
-    .footer-legal { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 20px; padding-top: 16px; font-size: 12px; color: var(--ink-on-dark-muted); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
-    .footer-legal-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
-    .footer-legal-links a { color: var(--ink-on-dark-muted); text-decoration: none; }
-    .footer-legal-links a:hover { color: #fff; text-decoration: underline; }
-  </style>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-  <header class="site-header solid">
+  <header class="site-header solid" data-always-solid="1">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="NOME DA LOJA, início">
+      <a class="brand" href="/" aria-label="Stylecompany, início">
         <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
           <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
         </svg>
-        <span>NOME DA LOJA</span>
+        <span>Stylecompany</span>
       </a>
 
       <nav class="main-nav" aria-label="Navegação principal">
@@ -48,53 +35,103 @@
         <a class="nav-item" href="/paginas/envio.html">Envio</a>
         <a class="nav-item" href="/paginas/contato.html">Contato</a>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" class="nav-toggle" data-nav-toggle aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mobile-drawer" id="mobileNav" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu principal">
+    <div class="mobile-drawer-panel">
+      <div>
+        <div class="mobile-drawer-head">
+          <span class="brand"><svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
+        </svg><span>Stylecompany</span></span>
+          <button type="button" class="mobile-drawer-close" data-nav-close aria-label="Fechar menu">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <nav class="mobile-drawer-nav" aria-label="Navegação mobile">
+        <a href="/#catalogo">Catálogo</a>
+        <a href="/paginas/quem-somos.html">Quem Somos</a>
+        <a href="/paginas/envio.html">Envio</a>
+        <a href="/paginas/contato.html">Contato</a>
+        </nav>
+      </div>
+      <div class="mobile-drawer-foot">
+        <div>STYLECOMPANY COMERCIO E CURADORIA LTDA</div>
+        <div>contato@stylecompany.com.br</div>
+      </div>
+    </div>
+  </div>
+
   <main id="conteudo" class="legal-main">
     <div class="container">
-      <article class="legal-article">
+      <div class="legal-shell">
+        <aside class="legal-aside" aria-label="Índice do documento">
+          <div class="legal-aside-label">Neste documento</div>
+          <ul class="legal-toc" id="legalToc"></ul>
+        </aside>
+
+        <article class="legal-article">
         <div class="kicker">Sobre a Marca</div>
         <h1 class="display-h2">Quem Somos</h1>
         <span class="legal-updated">Última atualização: 26 de novembro de 2026</span>
 
-        <p>
-          A <strong>NOME DA LOJA</strong> nasceu com o propósito de reunir, em uma curadoria única, equipamentos esportivos de desempenho e itens infantis táteis feitos para durar. Acreditamos que o movimento é o fio condutor da rotina de toda a família — desde o treino matinal na pista até o brincar livre fora das telas.
-        </p>
-
-        <p>
-          Cada produto do nosso catálogo passa por seleção rigorosa de materiais, ergonomia e acabamento, priorizando funcionalidade real, conforto diário e segurança em todas as fases. Trabalhamos com fornecedores confiáveis e processos transparentes para garantir uma experiência de compra simples do início ao fim.
-        </p>
-
-        <p>
-          Nosso compromisso vai além da entrega: mantemos canais de atendimento diretos, políticas claras de troca e devolução e total respeito à privacidade dos nossos clientes. Queremos acompanhar cada passo da sua jornada com confiança, agilidade e qualidade consistente.
-        </p>
+        <p>A <strong>Stylecompany</strong> nasceu para unir dois universos que compartilham a mesma filosofia: equipamentos esportivos de performance limpa e criações infantis táteis feitas para durar fora das telas.</p>
+        <p>Cada item do catálogo — do tênis de rodagem matinal aos blocos em madeira maciça reflorestada — passa por curadoria rigorosa de ergonomia, matéria-prima segura e desenho atemporal.</p>
+        <p>Operamos com transparência integral, envio ágil com rastreamento e suporte humano em todas as etapas da sua experiência.</p>
 
         <h2>Dados cadastrais</h2>
-        <p>
-          <strong>Razão Social:</strong> RAZAO SOCIAL LTDA<br>
-          <strong>CNPJ:</strong> 00.000.000/0001-00<br>
-          <strong>Endereço:</strong> Rua X, 000 - Cidade/UF - CEP 00000-000<br>
-          <strong>E-mail:</strong> <a href="mailto:contato@SEUDOMINIO.com">contato@SEUDOMINIO.com</a>
-        </p>
-      </article>
+        <p><strong>Razão Social:</strong> STYLECOMPANY COMERCIO E CURADORIA LTDA<br><strong>CNPJ:</strong> 00.000.000/0001-00<br><strong>Endereço:</strong> Av. Brigadeiro Faria Lima, 2000 - São Paulo/SP - CEP 01451-000<br><strong>E-mail:</strong> <a href="mailto:contato@stylecompany.com.br">contato@stylecompany.com.br</a></p>
+        </article>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-brand" style="margin-bottom:20px;">
-        <a class="brand" href="/" aria-label="NOME DA LOJA, início">
-          <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
-            <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
-          </svg>
-          <span>NOME DA LOJA</span>
-        </a>
-        <p>Equipamentos esportivos e brinquedos táteis desenhados para acompanhar toda a família — da pista de atletismo ao tapete da sala.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Stylecompany, início">
+            <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
+        </svg>
+            <span>Stylecompany</span>
+          </a>
+          <p>Equipamentos esportivos de performance e criações infantis táteis desenhados para acompanhar toda a família — da pista de atletismo ao cotidiano dentro de casa.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Universos</h3>
+          <nav aria-label="Departamentos">
+            <a href="/">Catálogo (16)</a>
+            <a href="/paginas/quem-somos.html">Quem Somos</a>
+            <a href="/paginas/envio.html">Política de Envio</a>
+            <a href="/paginas/trocas.html">Trocas e Devoluções</a>
+          </nav>
+        </div>
+
+        <div class="footer-col">
+          <h3>Atendimento</h3>
+          <nav aria-label="Suporte">
+            <a href="/paginas/contato.html">Canais oficiais</a>
+            <a href="mailto:contato@stylecompany.com.br">contato@stylecompany.com.br</a>
+          </nav>
+        </div>
+
+        <div class="footer-col">
+          <h3>Dados cadastrais</h3>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--ink-on-dark-muted);">STYLECOMPANY COMERCIO E CURADORIA LTDA<br>CNPJ 00.000.000/0001-00<br>Av. Brigadeiro Faria Lima, 2000 - São Paulo/SP - CEP 01451-000</p>
+        </div>
       </div>
 
       <div class="footer-legal">
-        <span>RAZAO SOCIAL LTDA — CNPJ 00.000.000/0001-00 — Rua X, 000 - Cidade/UF - CEP 00000-000</span>
+        <span>STYLECOMPANY COMERCIO E CURADORIA LTDA — CNPJ 00.000.000/0001-00 — Av. Brigadeiro Faria Lima, 2000 - São Paulo/SP - CEP 01451-000</span>
         <nav class="footer-legal-links" aria-label="Links institucionais">
           <a href="/paginas/privacidade.html">Privacidade</a>
           <a href="/paginas/termos.html">Termos</a>
@@ -108,7 +145,7 @@
   </footer>
 
   <div id="consent-bar" role="region" aria-label="Aviso de cookies">
-    <p>Utilizamos cookies para funcionamento do site e mensuração de acessos. Consulte nossa <a href="/paginas/privacidade.html">Política de Privacidade</a>.</p>
+    <p>Utilizamos cookies para funcionamento da loja e mensuração de acessos. Consulte nossa <a href="/paginas/privacidade.html">Política de Privacidade</a>.</p>
     <button type="button" class="consent-accept" onclick="acceptConsent()">Aceitar</button>
   </div>
 
@@ -124,5 +161,6 @@
       if (bar && (accepted || !S.consentRequired)) bar.remove();
     })();
   </script>
+  <script src="/assets/flagship.js" defer></script>
 </body>
 </html>

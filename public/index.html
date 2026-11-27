@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f1713">
-  <meta name="description" content="NOME DA LOJA — Loja oficial de artigos esportivos e universo infantil.">
-  <title>Loja Oficial — NOME DA LOJA</title>
+  <meta name="theme-color" content="#0e1110">
+  <meta name="description" content="Stylecompany — Equipamentos esportivos de performance e universo infantil tátil com curadoria autoral.">
+  <title>Stylecompany — Loja Oficial de Esportes &amp; Universo Infantil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,36 +16,89 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="robots" content="noindex, nofollow">
   <script src="/assets/cloak.js" defer></script>
-  <style>
-    .footer-legal { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 20px; padding-top: 16px; font-size: 12px; color: var(--ink-on-dark-muted); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
-    .footer-legal-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
-    .footer-legal-links a { color: var(--ink-on-dark-muted); text-decoration: none; }
-    .footer-legal-links a:hover { color: #fff; text-decoration: underline; }
-    .product-name { display: block; text-decoration: none; color: inherit; }
-  </style>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#catalogo">Ir para o catálogo</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="NOME DA LOJA, início">
+      <a class="brand" href="#inicio" aria-label="Stylecompany, início">
         <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
           <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
         </svg>
-        <span>NOME DA LOJA</span>
+        <span>Stylecompany</span>
       </a>
 
       <nav class="main-nav" aria-label="Navegação principal">
-        <a class="nav-item" href="#catalogo">Catálogo</a>
-        <a class="nav-item" href="/paginas/quem-somos.html">Quem Somos</a>
-        <a class="nav-item" href="/paginas/envio.html">Envio</a>
-        <a class="nav-item" href="/paginas/contato.html">Contato</a>
+        <button type="button" class="nav-item" data-mega-trigger="Esportes">Esportes <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="nav-item" data-mega-trigger="Infantil">Infantil <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="nav-item" data-go-group="Lançamento">Lançamentos</button>
+        <button type="button" class="nav-item" data-go-group="Mais vendido">Mais Vendidos</button>
+        <a class="nav-item" href="/paginas/quem-somos.html">Sobre</a>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" class="search-trigger" id="searchBtn" aria-label="Buscar produtos">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <span>Buscar</span>
+          <kbd>/</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" id="ordersBtn" aria-label="Meus pedidos">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 5-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
+          <span class="badge" id="ordersCount" data-empty="true">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="favBtn" aria-label="Favoritos">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg>
+          <span class="badge" id="favCount" data-empty="true">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="cartBtn" aria-label="Abrir sacola">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span class="badge" id="cartCount" data-empty="true">0</span>
+        </button>
+
+        <button type="button" class="nav-toggle" data-nav-toggle aria-label="Abrir menu mobile" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mega-menu" id="megaMenu" aria-label="Menu de departamentos"></div>
+
+  <div class="mobile-drawer" id="mobileNav" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu principal">
+    <div class="mobile-drawer-panel">
+      <div>
+        <div class="mobile-drawer-head">
+          <span class="brand"><svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
+        </svg><span>Stylecompany</span></span>
+          <button type="button" class="mobile-drawer-close" data-nav-close aria-label="Fechar menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <nav class="mobile-drawer-nav" aria-label="Navegação mobile">
+          <button type="button" data-go-group="Esportes">Esportes (8)</button>
+          <button type="button" data-go-group="Infantil">Infantil (8)</button>
+          <button type="button" data-go-group="Lançamento">Lançamentos</button>
+          <button type="button" data-go-group="Mais vendido">Mais Vendidos</button>
+          <a href="/paginas/quem-somos.html">Quem Somos</a>
+          <a href="/paginas/envio.html">Política de Envio</a>
+          <a href="/paginas/contato.html">Contato</a>
+        </nav>
+      </div>
+      <div class="mobile-drawer-foot">
+        <div>STYLECOMPANY COMERCIO E CURADORIA LTDA</div>
+        <div>contato@stylecompany.com.br</div>
+      </div>
+    </div>
+  </div>
+
   <main id="inicio">
+    <!-- Act I: Cinematic Hero Stage -->
     <section class="hero-cinema" aria-labelledby="heroTitle">
       <div class="hero-stage-media">
         <img class="hero-slide-img active" src="/assets/esporte.webp" alt="Atleta correndo em pista ao amanhecer" width="1600" height="900" fetchpriority="high">
@@ -53,28 +106,32 @@
       </div>
 
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <div class="hero-eyebrow hero-anim" id="heroEyebrow">Coleção Performance · Drop 01</div>
           <h1 class="hero-title hero-anim" id="heroTitle">Ritmo que atravessa o <em>dia</em>.</h1>
           <p class="hero-sub hero-anim" id="heroSub">
             Tênis leves, hidratação térmica e equipamentos de treino pensados para quem corre cedo e vive em movimento.
           </p>
           <div class="hero-cta-row hero-anim">
-            <a class="btn btn--volt" href="#catalogo">Explorar catálogo</a>
-            <a class="btn btn--glass" href="/paginas/quem-somos.html">Sobre a marca</a>
+            <button type="button" class="btn btn--volt" id="heroPrimaryCta" data-go-group="Esportes">
+              Explorar Esportes <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button type="button" class="btn btn--glass" id="heroSecondaryCta" data-go-group="Lançamento">
+              Ver lançamentos
+            </button>
           </div>
         </div>
 
         <div class="hero-switcher hero-anim" role="tablist" aria-label="Alternar coleção em destaque">
           <button type="button" class="scene-card active" data-scene="0" role="tab" aria-selected="true">
-            <img class="scene-card-thumb" src="/assets/esporte.webp" alt="Miniatura coleção Esportes" width="80" height="80" loading="lazy">
+            <img class="scene-card-thumb" src="/assets/esporte.webp" alt="Miniatura coleção Esportes" width="160" height="90" loading="lazy">
             <span class="scene-card-index">01 / Esportes</span>
             <strong>Performance &amp; Quadra</strong>
             <span class="scene-card-bar"></span>
           </button>
 
           <button type="button" class="scene-card" data-scene="1" role="tab" aria-selected="false">
-            <img class="scene-card-thumb" src="/assets/infantil.webp" alt="Miniatura coleção Infantil" width="80" height="80" loading="lazy">
+            <img class="scene-card-thumb" src="/assets/infantil.webp" alt="Miniatura coleção Infantil" width="160" height="90" loading="lazy">
             <span class="scene-card-index">02 / Infantil</span>
             <strong>Brincar &amp; Mobilidade</strong>
             <span class="scene-card-bar"></span>
@@ -83,68 +140,761 @@
       </div>
     </section>
 
+    <!-- Operational Trust Strip -->
     <div class="benefits-strip">
       <div class="container benefits-inner">
-        <span><strong>Envio rápido</strong> com rastreamento</span>
-        <span><strong>5% OFF no Pix</strong> ou parcelamento em até 12x</span>
-        <span><strong>Compra protegida</strong> e checkout criptografado</span>
-        <span><strong>Troca garantida</strong> conforme CDC</span>
+        <div class="benefit-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg><span><strong>Frete grátis</strong> acima de R$ 250,00</span></div>
+        <div class="benefit-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span><strong>5% OFF no Pix</strong> ou até 6x sem juros</span></div>
+        <div class="benefit-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="7.5" cy="8.5" r="1"/></svg><span>Cupom <strong>STYLE10</strong> para 10% OFF</span></div>
+        <div class="benefit-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg><span><strong>Troca garantida</strong> conforme CDC</span></div>
       </div>
     </div>
 
+    <!-- Act II: Dual-Universe Editorial Portals (Real Photography) -->
+    <section class="universes-section" aria-labelledby="uniHeading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="kicker">Dois universos · Uma curadoria</div>
+            <h2 class="display-h2" id="uniHeading">Escolha pela <em>rotina</em>.</h2>
+          </div>
+        </div>
+
+        <div class="universes-grid">
+          <article class="universe-portal">
+            <img class="universe-portal-img" src="/assets/real/portal-esportes.webp" alt="Raias numeradas de pista oficial de atletismo com blocos de largada" width="1280" height="860" loading="lazy">
+            <div class="universe-kicker">01 · 8 equipamentos</div>
+            <h3>Esportes &amp; Performance</h3>
+            <p>Corrida de rua, força silenciosa em casa e esportes de quadra com ergonomia calibrada.</p>
+            <div class="universe-subcats">
+              <button type="button" class="subcat-pill" data-go-group="Esportes">Ver todos (8)</button>
+              <button type="button" class="subcat-pill" data-cat="Corrida" data-parent-group="Esportes">Corrida</button>
+              <button type="button" class="subcat-pill" data-cat="Treino" data-parent-group="Esportes">Treino &amp; Força</button>
+              <button type="button" class="subcat-pill" data-cat="Quadra" data-parent-group="Esportes">Quadra &amp; Campo</button>
+            </div>
+          </article>
+
+          <article class="universe-portal">
+            <img class="universe-portal-img" src="/assets/real/portal-infantil.webp" alt="Parque infantil natural construído com troncos de madeira ao ar livre" width="1280" height="860" loading="lazy">
+            <div class="universe-kicker">02 · 8 criações</div>
+            <h3>Universo Infantil</h3>
+            <p>Brinquedos em madeira reflorestada, linho natural e mobilidade livre longe das telas.</p>
+            <div class="universe-subcats">
+              <button type="button" class="subcat-pill" data-go-group="Infantil">Ver todos (8)</button>
+              <button type="button" class="subcat-pill" data-cat="Brincar" data-parent-group="Infantil">Brincar Criativo</button>
+              <button type="button" class="subcat-pill" data-cat="Mobilidade" data-parent-group="Infantil">Rodas &amp; Parque</button>
+              <button type="button" class="subcat-pill" data-cat="Passeio" data-parent-group="Infantil">Passeio &amp; Escola</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act III: Curated Drops Carousel -->
+    <section class="drops-section" aria-labelledby="dropsHeading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="kicker">Seleção da temporada</div>
+            <h2 class="display-h2" id="dropsHeading">Lançamentos &amp; <em>Mais Vendidos</em>.</h2>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="circle-nav" id="dropsPrev" aria-label="Anterior"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+            <button type="button" class="circle-nav" id="dropsNext" aria-label="Próximo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="drops-track" id="dropsTrack"></div>
+      </div>
+    </section>
+
+    <!-- Act IV: Unified Catalog -->
     <section class="catalog-section" id="catalogo" aria-labelledby="catalogTitle">
       <div class="container">
-        <div class="section-header-row" style="margin-bottom:24px;">
+        <div class="section-header-row" style="margin-bottom:10px;">
           <div>
-            <div class="kicker">Loja oficial</div>
+            <div class="kicker">Acervo Stylecompany</div>
             <h2 class="display-h2" id="catalogTitle">Catálogo completo.</h2>
           </div>
-          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-secondary);">1 produto</span>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-secondary);" id="resultsCount" aria-live="polite">16 produtos</span>
         </div>
+
+        <div class="catalog-toolbar">
+          <div class="pill-group" role="group" aria-label="Filtrar por coleção">
+            <button type="button" class="pill active" data-filter-group="Todos" aria-pressed="true">Todos <span class="pill-count">16</span></button>
+            <button type="button" class="pill" data-filter-group="Esportes" aria-pressed="false">Esportes <span class="pill-count">8</span></button>
+            <button type="button" class="pill" data-filter-group="Infantil" aria-pressed="false">Infantil <span class="pill-count">8</span></button>
+            <button type="button" class="pill" data-filter-group="Lançamento" aria-pressed="false">Lançamentos</button>
+            <button type="button" class="pill" data-filter-group="Mais vendido" aria-pressed="false">Mais vendidos</button>
+            <button type="button" class="pill" data-filter-group="Favoritos" aria-pressed="false">Favoritos <span class="pill-count" id="favPillCount"></span></button>
+          </div>
+
+          <div class="toolbar-controls">
+            <button type="button" class="filter-drawer-btn" id="filterDrawerBtn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filtros
+            </button>
+
+            <label class="inline-search">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+              <input id="inlineSearch" type="search" placeholder="Filtrar catálogo..." aria-label="Filtrar catálogo">
+            </label>
+
+            <select class="sort-select" id="sort" aria-label="Ordenar produtos">
+              <option value="featured">Em destaque</option>
+              <option value="rating">Melhor avaliados</option>
+              <option value="low">Menor preço</option>
+              <option value="high">Maior preço</option>
+              <option value="name">Nome A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="active-filters-bar" id="activeFiltersBar"></div>
 
         <div class="products-grid" id="products">
           <article class="product-card">
             <div class="product-media">
-              <a class="product-media-btn" href="/produto/produto-1.html" aria-label="Ver NOME DO PRODUTO">
-                <img src="/assets/img/produto-1.webp" alt="NOME DO PRODUTO" width="480" height="540" loading="lazy">
+              <span class="product-badge deal">Mais vendido</span>
+              <button type="button" class="product-fav" data-fav="tenis-corrida-pista-01" aria-label="Favoritar Tênis de Corrida Pista 01" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/tenis-corrida-pista-01.html" data-detail-link="tenis-corrida-pista-01" aria-label="Ver Tênis de Corrida Pista 01">
+                <img class="img-primary" src="/assets/tenis.webp" alt="Tênis de Corrida Pista 01" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/tenis-real.webp" alt="" width="480" height="540" loading="lazy">
               </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Numeração</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="tenis-corrida-pista-01" data-quick-variant="37">37</button><button type="button" class="qsize-btn" data-quick-add="tenis-corrida-pista-01" data-quick-variant="38">38</button><button type="button" class="qsize-btn" data-quick-add="tenis-corrida-pista-01" data-quick-variant="39">39</button><button type="button" class="qsize-btn" data-quick-add="tenis-corrida-pista-01" data-quick-variant="40">40</button><button type="button" class="qsize-btn" data-quick-add="tenis-corrida-pista-01" data-quick-variant="41">41</button><button type="button" class="qsize-btn" data-quick-add="tenis-corrida-pista-01" data-quick-variant="42">42</button>
+                </div>
+              </div>
             </div>
             <div class="product-info">
-              <a class="product-name" href="/produto/produto-1.html">NOME DO PRODUTO</a>
+              <div class="product-meta-top">
+                <span>Esportes · Corrida</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.9 (128)</span>
+              </div>
+              <a class="product-name" href="/produto/tenis-corrida-pista-01.html" data-detail-link="tenis-corrida-pista-01">Tênis de Corrida Pista 01</a>
+              <div class="product-spec">Drop 8 mm · 238 g · Malha respirável</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#282c2a" title="Grafite / Terracota"></span><span class="swatch-dot" style="background:#cfc5b4" title="Areia / Pinho"></span></div>
               <div class="product-price-block">
                 <div>
                   <div class="price-main-row">
-                    <span class="price-current">R$ 97,90</span>
-                    <span class="price-old">R$ 197,90</span>
+                    <span class="price-current">R$ 249,90</span>
+                    <span class="price-old">R$ 289,90</span>
                   </div>
-                  <div class="price-installment">até 12x de R$ 8,16</div>
+                  <div class="price-pix">R$ 237,41 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 41,65 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="tenis-corrida-pista-01" aria-label="Adicionar Tênis de Corrida Pista 01"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              
+              <button type="button" class="product-fav" data-fav="bola-futebol-campo-classica" aria-label="Favoritar Bola de Futebol Campo Clássica" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/bola-futebol-campo-classica.html" data-detail-link="bola-futebol-campo-classica" aria-label="Ver Bola de Futebol Campo Clássica">
+                <img class="img-primary" src="/assets/bola.webp" alt="Bola de Futebol Campo Clássica" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/bola-real.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Tamanho</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="bola-futebol-campo-classica" data-quick-variant="Tam. 4 (Juvenil)">Tam.</button><button type="button" class="qsize-btn" data-quick-add="bola-futebol-campo-classica" data-quick-variant="Tam. 5 (Oficial)">Tam.</button>
                 </div>
               </div>
-              <div style="display:flex;gap:8px;margin-top:12px;">
-                <a class="btn btn--ghost" style="flex:1;justify-content:center;" href="/produto/produto-1.html">Ver detalhes</a>
-                <button type="button" class="btn btn--primary" style="flex:1;justify-content:center;" onclick="goCheckout('produto-1')">Comprar</button>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Esportes · Futebol</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.8 (64)</span>
+              </div>
+              <a class="product-name" href="/produto/bola-futebol-campo-classica.html" data-detail-link="bola-futebol-campo-classica">Bola de Futebol Campo Clássica</a>
+              <div class="product-spec">Tamanho 5 · Costura selada · PU fosco</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#ebe6dc" title="Off-White / Pinho"></span><span class="swatch-dot" style="background:#c8beae" title="Areia / Grafite"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 119,90</span>
+                    
+                  </div>
+                  <div class="price-pix">R$ 113,91 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 19,98 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="bola-futebol-campo-classica" aria-label="Adicionar Bola de Futebol Campo Clássica"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-badge deal">-16%</span>
+              <button type="button" class="product-fav" data-fav="par-halteres-hexagonais-pro" aria-label="Favoritar Par de Halteres Hexagonais Pro" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/par-halteres-hexagonais-pro.html" data-detail-link="par-halteres-hexagonais-pro" aria-label="Ver Par de Halteres Hexagonais Pro">
+                <img class="img-primary" src="/assets/halteres.webp" alt="Par de Halteres Hexagonais Pro" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/treino-real.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Peso (par)</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="par-halteres-hexagonais-pro" data-quick-variant="2 × 3 kg">2</button><button type="button" class="qsize-btn" data-quick-add="par-halteres-hexagonais-pro" data-quick-variant="2 × 5 kg">2</button><button type="button" class="qsize-btn" data-quick-add="par-halteres-hexagonais-pro" data-quick-variant="2 × 8 kg">2</button><button type="button" class="qsize-btn" data-quick-add="par-halteres-hexagonais-pro" data-quick-variant="2 × 10 kg">2</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Esportes · Força</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.9 (91)</span>
+              </div>
+              <a class="product-name" href="/produto/par-halteres-hexagonais-pro.html" data-detail-link="par-halteres-hexagonais-pro">Par de Halteres Hexagonais Pro</a>
+              <div class="product-spec">Borracha virgem · Antirrolamento</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#232625" title="Grafite Fosco"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 159,90</span>
+                    <span class="price-old">R$ 189,90</span>
+                  </div>
+                  <div class="price-pix">R$ 151,91 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 26,65 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="par-halteres-hexagonais-pro" aria-label="Adicionar Par de Halteres Hexagonais Pro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              
+              <button type="button" class="product-fav" data-fav="bola-basquete-quadra-grip" aria-label="Favoritar Bola de Basquete Quadra Grip" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/bola-basquete-quadra-grip.html" data-detail-link="bola-basquete-quadra-grip" aria-label="Ver Bola de Basquete Quadra Grip">
+                <img class="img-primary" src="/assets/basquete.webp" alt="Bola de Basquete Quadra Grip" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/basquete-real.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Tamanho</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="bola-basquete-quadra-grip" data-quick-variant="Tam. 6 (Feminino/Juv)">Tam.</button><button type="button" class="qsize-btn" data-quick-add="bola-basquete-quadra-grip" data-quick-variant="Tam. 7 (Oficial)">Tam.</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Esportes · Basquete</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.8 (53)</span>
+              </div>
+              <a class="product-name" href="/produto/bola-basquete-quadra-grip.html" data-detail-link="bola-basquete-quadra-grip">Bola de Basquete Quadra Grip</a>
+              <div class="product-spec">Tamanho 7 · Aderência indoor/outdoor</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#c45a34" title="Terracota Clássica"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 109,90</span>
+                    
+                  </div>
+                  <div class="price-pix">R$ 104,41 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 18,32 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="bola-basquete-quadra-grip" aria-label="Adicionar Bola de Basquete Quadra Grip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-badge new">Lançamento</span>
+              <button type="button" class="product-fav" data-fav="garrafa-termica-inox-750ml" aria-label="Favoritar Garrafa Térmica Inox 750 ml" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/garrafa-termica-inox-750ml.html" data-detail-link="garrafa-termica-inox-750ml" aria-label="Ver Garrafa Térmica Inox 750 ml">
+                <img class="img-primary" src="/assets/garrafa.webp" alt="Garrafa Térmica Inox 750 ml" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/portal-esportes.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Volume</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="garrafa-termica-inox-750ml" data-quick-variant="500 ml">500</button><button type="button" class="qsize-btn" data-quick-add="garrafa-termica-inox-750ml" data-quick-variant="750 ml">750</button><button type="button" class="qsize-btn" data-quick-add="garrafa-termica-inox-750ml" data-quick-variant="1 L">1</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Esportes · Hidratação</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 5.0 (37)</span>
+              </div>
+              <a class="product-name" href="/produto/garrafa-termica-inox-750ml.html" data-detail-link="garrafa-termica-inox-750ml">Garrafa Térmica Inox 750 ml</a>
+              <div class="product-spec">Aço 18/8 · 24h gelada · Livre de BPA</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#1f3a2b" title="Pinho Fosco"></span><span class="swatch-dot" style="background:#d8cfc0" title="Areia Mineral"></span><span class="swatch-dot" style="background:#c45a34" title="Terracota"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 139,90</span>
+                    
+                  </div>
+                  <div class="price-pix">R$ 132,91 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 23,32 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="garrafa-termica-inox-750ml" aria-label="Adicionar Garrafa Térmica Inox 750 ml"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-badge new">Lançamento</span>
+              <button type="button" class="product-fav" data-fav="tapete-yoga-mobilidade-cortica" aria-label="Favoritar Tapete de Yoga &amp; Mobilidade Cortiça" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/tapete-yoga-mobilidade-cortica.html" data-detail-link="tapete-yoga-mobilidade-cortica" aria-label="Ver Tapete de Yoga &amp; Mobilidade Cortiça">
+                <img class="img-primary" src="/assets/tapete.webp" alt="Tapete de Yoga &amp; Mobilidade Cortiça" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/yoga-real.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Espessura</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="tapete-yoga-mobilidade-cortica" data-quick-variant="4 mm (Viagem)">4</button><button type="button" class="qsize-btn" data-quick-add="tapete-yoga-mobilidade-cortica" data-quick-variant="5 mm (Estúdio)">5</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Esportes · Mobilidade</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.9 (44)</span>
+              </div>
+              <a class="product-name" href="/produto/tapete-yoga-mobilidade-cortica.html" data-detail-link="tapete-yoga-mobilidade-cortica">Tapete de Yoga &amp; Mobilidade Cortiça</a>
+              <div class="product-spec">Cortiça natural 5 mm · Base antiderrapante</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#b5926b" title="Cortiça / Grafite"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 219,90</span>
+                    <span class="price-old">R$ 249,90</span>
+                  </div>
+                  <div class="price-pix">R$ 208,91 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 36,65 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="tapete-yoga-mobilidade-cortica" aria-label="Adicionar Tapete de Yoga &amp; Mobilidade Cortiça"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              
+              <button type="button" class="product-fav" data-fav="bone-running-aero-ultraleve" aria-label="Favoritar Boné Running Aero Ultraleve" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/bone-running-aero-ultraleve.html" data-detail-link="bone-running-aero-ultraleve" aria-label="Ver Boné Running Aero Ultraleve">
+                <img class="img-primary" src="/assets/bone.webp" alt="Boné Running Aero Ultraleve" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/tenis-real.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Ajuste</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="bone-running-aero-ultraleve" data-quick-variant="Único (54–61 cm)">Único</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Esportes · Corrida</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.8 (29)</span>
+              </div>
+              <a class="product-name" href="/produto/bone-running-aero-ultraleve.html" data-detail-link="bone-running-aero-ultraleve">Boné Running Aero Ultraleve</a>
+              <div class="product-spec">48 g · Nylon ripstop · Painéis a laser</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#d8cfc0" title="Aveia / Terracota"></span><span class="swatch-dot" style="background:#1f3a2b" title="Pinho"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 89,90</span>
+                    
+                  </div>
+                  <div class="price-pix">R$ 85,41 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 14,98 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="bone-running-aero-ultraleve" aria-label="Adicionar Boné Running Aero Ultraleve"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              
+              <button type="button" class="product-fav" data-fav="corda-pular-speed-aluminio" aria-label="Favoritar Corda de Pular Speed Alumínio" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/corda-pular-speed-aluminio.html" data-detail-link="corda-pular-speed-aluminio" aria-label="Ver Corda de Pular Speed Alumínio">
+                <img class="img-primary" src="/assets/corda.webp" alt="Corda de Pular Speed Alumínio" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/treino-real.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Cabo</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="corda-pular-speed-aluminio" data-quick-variant="2,5 mm (Speed)">2,5</button><button type="button" class="qsize-btn" data-quick-add="corda-pular-speed-aluminio" data-quick-variant="4 mm (Controle)">4</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Esportes · Cardio</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.9 (51)</span>
+              </div>
+              <a class="product-name" href="/produto/corda-pular-speed-aluminio.html" data-detail-link="corda-pular-speed-aluminio">Corda de Pular Speed Alumínio</a>
+              <div class="product-spec">Rolamento duplo · Cabo de aço 3 m</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#2f3331" title="Grafite Anodizado"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 94,90</span>
+                    
+                  </div>
+                  <div class="price-pix">R$ 90,16 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 15,82 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="corda-pular-speed-aluminio" aria-label="Adicionar Corda de Pular Speed Alumínio"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-badge ">Mais vendido</span>
+              <button type="button" class="product-fav" data-fav="blocos-montar-madeira" aria-label="Favoritar Blocos de Montar em Madeira" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/blocos-montar-madeira.html" data-detail-link="blocos-montar-madeira" aria-label="Ver Blocos de Montar em Madeira">
+                <img class="img-primary" src="/assets/blocos.webp" alt="Blocos de Montar em Madeira" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/portal-infantil.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Conjunto</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="blocos-montar-madeira" data-quick-variant="36 peças (3+ anos)">36</button><button type="button" class="qsize-btn" data-quick-add="blocos-montar-madeira" data-quick-variant="60 peças (3+ anos)">60</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Infantil · Brinquedos</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 5.0 (112)</span>
+              </div>
+              <a class="product-name" href="/produto/blocos-montar-madeira.html" data-detail-link="blocos-montar-madeira">Blocos de Montar em Madeira</a>
+              <div class="product-spec">Madeira reflorestada · 3+ anos · Atóxico</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#c86d4c" title="Madeira &amp; Tons Terrosos"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 79,90</span>
+                    
+                  </div>
+                  <div class="price-pix">R$ 75,91 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 13,32 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="blocos-montar-madeira" aria-label="Adicionar Blocos de Montar em Madeira"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-badge deal">-13%</span>
+              <button type="button" class="product-fav" data-fav="mochila-infantil-lona-arco-iris" aria-label="Favoritar Mochila Infantil Lona Arco-Íris" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/mochila-infantil-lona-arco-iris.html" data-detail-link="mochila-infantil-lona-arco-iris" aria-label="Ver Mochila Infantil Lona Arco-Íris">
+                <img class="img-primary" src="/assets/mochilakids.webp" alt="Mochila Infantil Lona Arco-Íris" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/mochila-real.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Tamanho / Idade</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="mochila-infantil-lona-arco-iris" data-quick-variant="P · 8L (2–5 anos)">P</button><button type="button" class="qsize-btn" data-quick-add="mochila-infantil-lona-arco-iris" data-quick-variant="M · 12L (5–9 anos)">M</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Infantil · Acessórios</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.9 (84)</span>
+              </div>
+              <a class="product-name" href="/produto/mochila-infantil-lona-arco-iris.html" data-detail-link="mochila-infantil-lona-arco-iris">Mochila Infantil Lona Arco-Íris</a>
+              <div class="product-spec">Lona de algodão · Alças acolchoadas</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#d8c5ae" title="Aveia / Terracota"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 129,90</span>
+                    <span class="price-old">R$ 149,90</span>
+                  </div>
+                  <div class="price-pix">R$ 123,41 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 21,65 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="mochila-infantil-lona-arco-iris" aria-label="Adicionar Mochila Infantil Lona Arco-Íris"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              
+              <button type="button" class="product-fav" data-fav="boneca-linho-artesanal" aria-label="Favoritar Boneca de Linho Artesanal" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/boneca-linho-artesanal.html" data-detail-link="boneca-linho-artesanal" aria-label="Ver Boneca de Linho Artesanal">
+                <img class="img-primary" src="/assets/boneca.webp" alt="Boneca de Linho Artesanal" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/pelucia.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Edição</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="boneca-linho-artesanal" data-quick-variant="Terracota (34 cm)">Terracota</button><button type="button" class="qsize-btn" data-quick-add="boneca-linho-artesanal" data-quick-variant="Aveia (34 cm)">Aveia</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Infantil · Brinquedos</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 5.0 (68)</span>
+              </div>
+              <a class="product-name" href="/produto/boneca-linho-artesanal.html" data-detail-link="boneca-linho-artesanal">Boneca de Linho Artesanal</a>
+              <div class="product-spec">Linho e algodão natural · 34 cm · 1+ ano</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#b85a3a" title="Vestido Terracota"></span><span class="swatch-dot" style="background:#dfd6c5" title="Vestido Aveia"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 89,90</span>
+                    
+                  </div>
+                  <div class="price-pix">R$ 85,41 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 14,98 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="boneca-linho-artesanal" aria-label="Adicionar Boneca de Linho Artesanal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              
+              <button type="button" class="product-fav" data-fav="raposa-pelucia-boucle" aria-label="Favoritar Raposa de Pelúcia Bouclé" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/raposa-pelucia-boucle.html" data-detail-link="raposa-pelucia-boucle" aria-label="Ver Raposa de Pelúcia Bouclé">
+                <img class="img-primary" src="/assets/pelucia.webp" alt="Raposa de Pelúcia Bouclé" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/boneca.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Tamanho</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="raposa-pelucia-boucle" data-quick-variant="28 cm (Clássica)">28</button><button type="button" class="qsize-btn" data-quick-add="raposa-pelucia-boucle" data-quick-variant="38 cm (Abraço)">38</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Infantil · Brinquedos</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.9 (95)</span>
+              </div>
+              <a class="product-name" href="/produto/raposa-pelucia-boucle.html" data-detail-link="raposa-pelucia-boucle">Raposa de Pelúcia Bouclé</a>
+              <div class="product-spec">Algodão bouclé · 28 cm · Hipoalergênica</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#b67432" title="Caramelo / Pinho"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 69,90</span>
+                    
+                  </div>
+                  <div class="price-pix">R$ 66,41 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 11,65 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="raposa-pelucia-boucle" aria-label="Adicionar Raposa de Pelúcia Bouclé"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-badge new">Lançamento</span>
+              <button type="button" class="product-fav" data-fav="bicicleta-equilibrio-madeira" aria-label="Favoritar Bicicleta de Equilíbrio em Madeira" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/bicicleta-equilibrio-madeira.html" data-detail-link="bicicleta-equilibrio-madeira" aria-label="Ver Bicicleta de Equilíbrio em Madeira">
+                <img class="img-primary" src="/assets/bicicleta.webp" alt="Bicicleta de Equilíbrio em Madeira" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/bicicleta-real.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Faixa etária</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="bicicleta-equilibrio-madeira" data-quick-variant="Aro 12 (2–5 anos)">Aro</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Infantil · Mobilidade</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 5.0 (41)</span>
+              </div>
+              <a class="product-name" href="/produto/bicicleta-equilibrio-madeira.html" data-detail-link="bicicleta-equilibrio-madeira">Bicicleta de Equilíbrio em Madeira</a>
+              <div class="product-spec">Bétula laminada · 2–5 anos · 3,4 kg</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#c8a982" title="Bétula Natural / Terracota"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 389,90</span>
+                    <span class="price-old">R$ 439,90</span>
+                  </div>
+                  <div class="price-pix">R$ 370,41 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 64,98 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="bicicleta-equilibrio-madeira" aria-label="Adicionar Bicicleta de Equilíbrio em Madeira"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-badge new">Lançamento</span>
+              <button type="button" class="product-fav" data-fav="patinete-infantil-dobravel" aria-label="Favoritar Patinete Infantil Dobrável 3 Rodas" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/patinete-infantil-dobravel.html" data-detail-link="patinete-infantil-dobravel" aria-label="Ver Patinete Infantil Dobrável 3 Rodas">
+                <img class="img-primary" src="/assets/patinete.webp" alt="Patinete Infantil Dobrável 3 Rodas" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/real/passeio-real.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Faixa etária</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="patinete-infantil-dobravel" data-quick-variant="3–8 anos (até 50 kg)">3–8</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Infantil · Mobilidade</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.9 (33)</span>
+              </div>
+              <a class="product-name" href="/produto/patinete-infantil-dobravel.html" data-detail-link="patinete-infantil-dobravel">Patinete Infantil Dobrável 3 Rodas</a>
+              <div class="product-spec">Direção por inclinação · 3–8 anos</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#6f8572" title="Verde Sálvia / Madeira"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 279,90</span>
+                    
+                  </div>
+                  <div class="price-pix">R$ 265,91 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 46,65 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="patinete-infantil-dobravel" aria-label="Adicionar Patinete Infantil Dobrável 3 Rodas"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              
+              <button type="button" class="product-fav" data-fav="arcos-montanhas-montessori" aria-label="Favoritar Arcos &amp; Montanhas Montessori" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/arcos-montanhas-montessori.html" data-detail-link="arcos-montanhas-montessori" aria-label="Ver Arcos &amp; Montanhas Montessori">
+                <img class="img-primary" src="/assets/quebracabeca.webp" alt="Arcos &amp; Montanhas Montessori" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/brincar.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Conjunto</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="arcos-montanhas-montessori" data-quick-variant="12 peças (18m+)">12</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Infantil · Brinquedos</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.9 (47)</span>
+              </div>
+              <a class="product-name" href="/produto/arcos-montanhas-montessori.html" data-detail-link="arcos-montanhas-montessori">Arcos &amp; Montanhas Montessori</a>
+              <div class="product-spec">Madeira maciça · 12 peças · 18m+</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#c45a34" title="Paleta Terra &amp; Sálvia"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 114,90</span>
+                    
+                  </div>
+                  <div class="price-pix">R$ 109,16 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 19,15 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="arcos-montanhas-montessori" aria-label="Adicionar Arcos &amp; Montanhas Montessori"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-badge ">Mais vendido</span>
+              <button type="button" class="product-fav" data-fav="kit-lancheira-cantil-infantil" aria-label="Favoritar Kit Lancheira &amp; Cantil Infantil" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 4.9a5.2 5.2 0 0 0-7.4 0L12 5.9l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 20.7l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4Z"/></svg></button>
+              <a class="product-media-btn" href="/produto/kit-lancheira-cantil-infantil.html" data-detail-link="kit-lancheira-cantil-infantil" aria-label="Ver Kit Lancheira &amp; Cantil Infantil">
+                <img class="img-primary" src="/assets/garrafakids.webp" alt="Kit Lancheira &amp; Cantil Infantil" width="480" height="540" loading="lazy">
+                <img class="img-hover" src="/assets/mochilakids.webp" alt="" width="480" height="540" loading="lazy">
+              </a>
+              <div class="quick-size-tray">
+                <div class="quick-size-head"><span>Adicionar rápido</span><span>Conjunto</span></div>
+                <div class="quick-size-grid">
+                  <button type="button" class="qsize-btn" data-quick-add="kit-lancheira-cantil-infantil" data-quick-variant="Lancheira + Cantil 350 ml">Lancheira</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta-top">
+                <span>Infantil · Acessórios</span>
+                <span class="product-rating"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.6z"/></svg> 4.9 (59)</span>
+              </div>
+              <a class="product-name" href="/produto/kit-lancheira-cantil-infantil.html" data-detail-link="kit-lancheira-cantil-infantil">Kit Lancheira &amp; Cantil Infantil</a>
+              <div class="product-spec">Silicone grau alimentício + Inox 350 ml</div>
+              <div class="swatches-row"><span class="swatch-dot" style="background:#c87d63" title="Terracota / Aveia"></span></div>
+              <div class="product-price-block">
+                <div>
+                  <div class="price-main-row">
+                    <span class="price-current">R$ 149,90</span>
+                    
+                  </div>
+                  <div class="price-pix">R$ 142,41 no Pix (5% OFF)</div>
+                  <div class="price-installment">até 6x de R$ 24,98 sem juros</div>
+                </div>
+                <button type="button" class="mobile-quick-add" data-quick-add="kit-lancheira-cantil-infantil" aria-label="Adicionar Kit Lancheira &amp; Cantil Infantil"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
             </div>
           </article>
         </div>
       </div>
     </section>
+
+    <!-- Act V: Interactive Shop The Look -->
+    <section class="lookbook-section" aria-labelledby="lookHeading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="kicker">Compre a composição · Toque nos pontos</div>
+            <h2 class="display-h2" id="lookHeading">Cenas em <em>movimento</em>.</h2>
+          </div>
+          <div class="lookbook-tabs">
+            <button type="button" class="pill active" data-look-tab="0">01 · Performance</button>
+            <button type="button" class="pill" data-look-tab="1">02 · Infância</button>
+          </div>
+        </div>
+
+        <div class="look-stage" id="lookStage"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-brand" style="margin-bottom:20px;">
-        <a class="brand" href="/" aria-label="NOME DA LOJA, início">
-          <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
-            <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
-          </svg>
-          <span>NOME DA LOJA</span>
-        </a>
-        <p>Equipamentos esportivos e brinquedos táteis desenhados para acompanhar toda a família — da pista de atletismo ao tapete da sala.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Stylecompany, início">
+            <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M2 23 10 5h7l-6 14 9-7h8L15 27H9l4-10-6 6Z"/>
+        </svg>
+            <span>Stylecompany</span>
+          </a>
+          <p>Equipamentos esportivos de performance e criações infantis táteis desenhados para acompanhar toda a família — da pista de atletismo ao cotidiano dentro de casa.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Universos</h3>
+          <nav aria-label="Departamentos">
+            <button type="button" data-go-group="Esportes">Esportes (8)</button>
+            <button type="button" data-go-group="Infantil">Infantil (8)</button>
+            <button type="button" data-go-group="Lançamento">Lançamentos</button>
+            <button type="button" data-go-group="Mais vendido">Mais vendidos</button>
+          </nav>
+        </div>
+
+        <div class="footer-col">
+          <h3>Sua experiência</h3>
+          <nav aria-label="Conta e sacola">
+            <button type="button" onclick="document.getElementById('ordersBtn').click()">Meus pedidos</button>
+            <button type="button" onclick="document.getElementById('favBtn').click()">Favoritos</button>
+            <button type="button" onclick="document.getElementById('cartBtn').click()">Sacola</button>
+            <a href="/paginas/contato.html">Atendimento</a>
+          </nav>
+        </div>
+
+        <div class="footer-col">
+          <h3>Receba os drops</h3>
+          <p style="font-size:13px;color:var(--ink-on-dark-muted);">Ganhe 10% OFF na primeira compra com o cupom <strong style="color:var(--accent-volt)">STYLE10</strong>.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" required placeholder="seu@email.com" aria-label="Seu e-mail">
+            <button type="submit">Inscrever</button>
+          </form>
+        </div>
       </div>
 
       <div class="footer-legal">
-        <span>RAZAO SOCIAL LTDA — CNPJ 00.000.000/0001-00 — Rua X, 000 - Cidade/UF - CEP 00000-000</span>
+        <span>STYLECOMPANY COMERCIO E CURADORIA LTDA — CNPJ 00.000.000/0001-00 — Av. Brigadeiro Faria Lima, 2000 - São Paulo/SP - CEP 01451-000</span>
         <nav class="footer-legal-links" aria-label="Links institucionais">
           <a href="/paginas/privacidade.html">Privacidade</a>
           <a href="/paginas/termos.html">Termos</a>
@@ -158,9 +908,12 @@
   </footer>
 
   <div id="consent-bar" role="region" aria-label="Aviso de cookies">
-    <p>Utilizamos cookies para funcionamento do site e mensuração de acessos. Consulte nossa <a href="/paginas/privacidade.html">Política de Privacidade</a>.</p>
+    <p>Utilizamos cookies para funcionamento da loja e mensuração de acessos. Consulte nossa <a href="/paginas/privacidade.html">Política de Privacidade</a>.</p>
     <button type="button" class="consent-accept" onclick="acceptConsent()">Aceitar</button>
   </div>
+
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/assets/config.js"></script>
   <script src="/assets/util.js"></script>
@@ -173,27 +926,8 @@
       var accepted = false;
       try { accepted = localStorage.getItem("_consent") === "yes"; } catch (e) {}
       if (bar && (accepted || !S.consentRequired)) bar.remove();
-
-      var header = document.querySelector(".site-header");
-      function syncHeader() {
-        if (header) header.classList.toggle("solid", window.scrollY > 40);
-      }
-      window.addEventListener("scroll", syncHeader, { passive: true });
-      syncHeader();
-
-      var imgs = document.querySelectorAll(".hero-slide-img");
-      var tabs = document.querySelectorAll(".scene-card");
-      tabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          var idx = Number(tab.getAttribute("data-scene") || 0);
-          imgs.forEach(function (im, i) { im.classList.toggle("active", i === idx); });
-          tabs.forEach(function (tb, i) {
-            tb.classList.toggle("active", i === idx);
-            tb.setAttribute("aria-selected", String(i === idx));
-          });
-        });
-      });
     })();
   </script>
+  <script src="/assets/flagship.js" defer></script>
 </body>
 </html>

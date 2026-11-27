@@ -1,33 +1,35 @@
-/* MOVA Flagship Store v2 — Design Tokens */
+/* Stylecompany Editorial Design System — Tokens */
 
 :root {
   /* Surfaces */
-  --bg-canvas: #f4f1ea;
-  --bg-surface: #eae4d9;
-  --bg-elevated: #faf8f4;
-  --bg-obsidian: #0f1713;
-  --bg-pine-dark: #16241c;
+  --bg-canvas: #f5f2ec;
+  --bg-surface: #ece7de;
+  --bg-elevated: #fbf9f5;
+  --bg-obsidian: #0e1110;
+  --bg-obsidian-2: #161b19;
+  --bg-pine-dark: #13221b;
 
   /* Ink */
-  --ink-primary: #141d17;
-  --ink-secondary: #515b53;
-  --ink-tertiary: #768078;
-  --ink-on-dark: #f4f1ea;
-  --ink-on-dark-muted: rgba(244, 241, 234, 0.72);
+  --ink-primary: #121513;
+  --ink-secondary: #4b534d;
+  --ink-tertiary: #646d66;
+  --ink-on-dark: #f5f2ec;
+  --ink-on-dark-muted: rgba(245, 242, 236, 0.74);
 
   /* Brand Accents */
-  --accent-pine: #1b3828;
-  --accent-pine-hover: #264d38;
-  --accent-clay: #c45630;
-  --accent-clay-soft: #f3dfd6;
-  --accent-volt: #d8eb6e;
-  --accent-sand: #f0d7b4;
-  --accent-success: #216e43;
+  --accent-pine: #162e22;
+  --accent-pine-hover: #204232;
+  --accent-clay: #c84b2f;
+  --accent-clay-deep: #9e341d;
+  --accent-clay-soft: #f6e4de;
+  --accent-volt: #dceb78;
+  --accent-sand: #eed5b1;
+  --accent-success: #1f6e43;
 
-  /* Rules */
-  --rule-subtle: rgba(20, 29, 23, 0.1);
-  --rule-strong: rgba(20, 29, 23, 0.22);
-  --rule-on-dark: rgba(244, 241, 234, 0.16);
+  /* Architectural Hairlines */
+  --rule-subtle: rgba(18, 21, 19, 0.11);
+  --rule-strong: rgba(18, 21, 19, 0.24);
+  --rule-on-dark: rgba(245, 242, 236, 0.16);
 
   /* Typography */
   --font-display: 'Instrument Serif', Georgia, serif;
@@ -38,22 +40,21 @@
   --r-xs: 3px;
   --r-sm: 6px;
   --r-md: 10px;
+  --r-lg: 14px;
   --r-pill: 999px;
 
   /* Elevation */
-  --shadow-mega: 0 28px 60px rgba(10, 16, 12, 0.14);
-  --shadow-modal: 0 32px 90px rgba(10, 16, 12, 0.28);
-  --shadow-drawer: -24px 0 64px rgba(10, 16, 12, 0.22);
-  --shadow-card-float: 0 18px 44px rgba(10, 16, 12, 0.24);
+  --shadow-float: 0 20px 50px rgba(10, 14, 12, 0.22);
+  --shadow-modal: 0 32px 88px rgba(10, 14, 12, 0.34);
 
   /* Motion */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 180ms;
-  --dur-med: 360ms;
+  --dur-med: 380ms;
   --dur-slow: 720ms;
 
   /* Layout */
-  --container-max: 1440px;
-  --container-pad: clamp(16px, 3vw, 48px);
+  --container-max: 1380px;
+  --container-pad: clamp(18px, 3.2vw, 48px);
   --header-h: 72px;
 }
